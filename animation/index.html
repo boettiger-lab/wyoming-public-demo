@@ -10,6 +10,9 @@
 <link href="https://unpkg.com/maplibre-gl@5.22.0/dist/maplibre-gl.css" rel="stylesheet"
     integrity="sha384-MGCxhspF/+ufueUgol3FDkiAYQbpSNRhBT0VWHJt64U8qIy9qlnXWx8LAbj6niPH"
     crossorigin="anonymous" />
+<script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"
+    integrity="sha384-pbKNZbDshUsLnZMIVsn/t+j3xEY9PGfuX5Z22l5rcy/obXz3EwaMx1F5d9sRsJMn"
+    crossorigin="anonymous"></script>
 <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"
     integrity="sha384-nKUDlg+fT0U/eEt4KWP9n034kLe/eVj6k7CVjbu6qfRhJdEyinlGajS9+9AU+UZ5"
     crossorigin="anonymous"></script>
@@ -34,6 +37,9 @@
   #controls button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 4px;
                      padding: 5px 10px; font: inherit; cursor: pointer; }
   #controls input[type=range] { width: 260px; }
+  #fires { left: 2vw; bottom: calc(3.2vh + max(40px, 4.2vw)); font-size: max(12px, .95vw); font-weight: 300; }
+  #fires div { margin-top: 3px; transition: opacity .6s; }
+  #fires b { font-weight: 600; color: #ffb36b; }
   body.capture #controls { display: none; }
   .maplibregl-ctrl-attrib { background: rgba(0,0,0,.35) !important; }
   .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { color: #aab !important; font-size: 10px; }
@@ -43,11 +49,13 @@
 <div id="map"></div>
 <div id="controls">
   <button id="play">Pause</button>
+  <button id="mode">Years</button>
   <input id="scrub" type="range" min="0" max="365" step="0.25" value="0">
   <span id="status">Loading tracks</span>
 </div>
 <div id="caption" class="hud"></div>
-<div id="date" class="hud"><small>Migration season</small><span id="date-text"></span></div>
+<div id="fires" class="hud"></div>
+<div id="date" class="hud"><small id="date-kind">Migration season</small><span id="date-text"></span></div>
 <div id="legend" class="hud"></div>
 <script>
 /*
@@ -67,6 +75,8 @@
  *   trail=7           trail length in days
  *   view=lon,lat,zoom,pitch,bearing
  *   pinch=1           outline the private-land pinch points (analysis/pinch-cells.csv)
+ *   mode=years        play 2000 to 2024 in calendar order, with the MTBS fires
+ *                     (analysis/mtbs-fires.csv); t is then days since 1 January 2000
  *   capture=1         no autoplay and no controls; frames are driven by window.anim
  */
 const P = new URLSearchParams(location.search);
@@ -81,16 +91,31 @@ const SPECIES = {
 };
 const SHOW = (P.get('species') || 'E,M,P').split(',');
 const HERDS = P.get('herds') ? P.get('herds').toLowerCase().split(',') : null;
-let speed = +(P.get('speed') || 3);
-let TRAIL = +(P.get('trail') || 7);
-const LINGER = 3;               // days a head stays and fades after arrival
+// Two clocks. "season" folds every year onto one migration year from 1 August,
+// so T is days since 1 August. "years" runs in calendar order, so T is days
+// since 1 January 2000 and each track keeps its own year.
+let MODE = P.get('mode') === 'years' ? 'years' : 'season';
+const DEFAULTS = { season: { speed: 3, trail: 7, linger: 3 }, years: { speed: 30, trail: 20, linger: 10 } };
+let speed = +(P.get('speed') || DEFAULTS[MODE].speed);
+let TRAIL = +(P.get('trail') || DEFAULTS[MODE].trail);
+let LINGER = DEFAULTS[MODE].linger;   // days a head stays and fades after arrival
 const YEAR = 365;
+const DAY_MS = 86400000;
+const ORIGIN = Date.UTC(2000, 0, 1);
+const SPAN = (Date.UTC(2025, 0, 1) - ORIGIN) / DAY_MS;   // length of the years clock
+const period = () => MODE === 'years' ? SPAN : YEAR;
 
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const MONTHS = ['August','September','October','November','December','January',
                 'February','March','April','May','June','July'];
 const MONTH_DAYS = [31,30,31,30,31,31,28,31,30,31,30,31];
+const CAL = ['January','February','March','April','May','June','July','August',
+             'September','October','November','December'];
 function dateLabel(day) {
+  if (MODE === 'years') {
+    const d = new Date(ORIGIN + Math.floor(day) * DAY_MS);
+    return `${d.getUTCDate()} ${CAL[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
   let d = ((Math.floor(day) % YEAR) + YEAR) % YEAR;
   for (let m = 0; m < 12; m++) {
     if (d < MONTH_DAYS[m]) return `${d + 1} ${MONTHS[m]}`;
@@ -156,9 +181,19 @@ async function loadTracks() {
     const n = t.f.length;
     const tt = new Float64Array(n);
     for (let i = 0; i < n; i++) tt[i] = t.d0 + (t.f[i] / 1000) * t.dur;
-    all.push({ s: t.s, herd: herdNames[t.h], start: t.d0, end: t.d0 + t.dur, xy: Float64Array.from(t.c), tt });
+    // off: days from 1 January 2000 to 1 August of the track's migration year.
+    const off = (Date.UTC(t.y, 7, 1) - ORIGIN) / DAY_MS;
+    all.push({ s: t.s, herd: herdNames[t.h], start: t.d0, end: t.d0 + t.dur, off, sh: 0,
+               xy: Float64Array.from(t.c), tt });
   }
-  all.sort((a, b) => a.start - b.start);
+  shiftTracks();
+}
+
+// Times stay on the seasonal clock; in years mode each track is shifted by its
+// own year, and the list is kept sorted by when tracks start on the clock in use.
+function shiftTracks() {
+  for (const tr of all) tr.sh = MODE === 'years' ? tr.off : 0;
+  all.sort((a, b) => (a.start + a.sh) - (b.start + b.sh));
   applyFilter();
 }
 
@@ -181,12 +216,13 @@ function locate(tr, T) {
               tr.xy[2 * lo + 1] + u * (tr.xy[2 * hi + 1] - tr.xy[2 * lo + 1])];
 }
 
-function frameFeatures(T) {
+function frameFeatures(Tclock) {
   const trails = Object.fromEntries(Object.keys(SPECIES).map(k => [k, []]));
   const heads = [];
   const counts = {};
   for (const tr of tracks) {
-    if (tr.start > T) break;
+    if (tr.start + tr.sh > Tclock) break;
+    const T = Tclock - tr.sh;
     if (T > tr.end + Math.max(LINGER, TRAIL)) continue;
     const head = Math.min(T, tr.end);
     const tail = Math.max(tr.start, T - TRAIL);
@@ -242,8 +278,81 @@ function pinchData(heads) {
     geometry: { type: 'Polygon', coordinates: [p.ring] } })));
 }
 
+// ── Fires ────────────────────────────────────────────────────────────────────
+// MTBS burn perimeters from 2000 on that touch a Wyoming migration route
+// (analysis/mtbs-fires.sql). Shapes come from the published PMTiles; this list
+// gives each fire's ignition date. In years mode a fire flares on that date and
+// cools to a scar over the following years. MTBS records no end date, so the
+// length of the flare is only a visual choice.
+const MTBS = 'https://s3-west.nrp-nautilus.io/public-fire/mtbs-perimeters-1984-2024.pmtiles';
+const MTBS_LAYER = 'mtbs-perimeters-1984-2024';
+let fires = [];             // { id, name, type, ig (days since 1 Jan 2000), acres, routes, age }
+
+const titleCase = (s) => s.toLowerCase().replace(/(^|[\s(-])\w/g, c => c.toUpperCase());
+async function loadFires() {
+  const rows = (await fetch('analysis/mtbs-fires.csv').then(r => r.text())).trim().split('\n').slice(1);
+  fires = rows.map(row => {
+    const [id, name, type, ig, acres, routes] = row.split(',');
+    return { id: +id, name: titleCase(name), type, ig: (Date.parse(ig) - ORIGIN) / DAY_MS,
+             acres: +acres, routes: +routes, age: null };
+  });
+}
+
+// Feature state is set only when a fire's displayed age changes: daily while it
+// flares, monthly after.
+function updateFires(T) {
+  const on = MODE === 'years';
+  for (const f of fires) {
+    const raw = on ? T - f.ig : -1;
+    const age = raw < 0 ? -1 : raw < 120 ? Math.floor(raw) : 120 + 30 * Math.floor((raw - 120) / 30);
+    if (age !== f.age) {
+      f.age = age;
+      map.setFeatureState({ source: 'fires', sourceLayer: MTBS_LAYER, id: f.id }, { age });
+    }
+  }
+  const box = document.getElementById('fires');
+  if (!on) { box.innerHTML = ''; return; }
+  const burning = fires.filter(f => T >= f.ig && T - f.ig < 40 && f.type !== 'Prescribed Fire')
+    .sort((a, b) => b.acres - a.acres).slice(0, 3);
+  const past = fires.filter(f => f.ig <= T);
+  const acres = past.reduce((a, f) => a + f.acres, 0);
+  box.innerHTML = burning.map(f =>
+    `<div><b>${f.name}</b> fire, ${f.acres.toLocaleString()} acres</div>`).join('') +
+    `<div style="opacity:.65">${past.length} fires since 2000, ${Math.round(acres / 1000).toLocaleString()} thousand acres</div>`;
+}
+
+function addFireLayers(before) {
+  const age = ['coalesce', ['feature-state', 'age'], -1];
+  map.addSource('fires', { type: 'vector', url: `pmtiles://${MTBS}`, promoteId: '_cng_fid' });
+  const only = ['in', ['get', '_cng_fid'], ['literal', fires.map(f => f.id)]];
+  map.addLayer({ id: 'fire-fill', type: 'fill', source: 'fires', 'source-layer': MTBS_LAYER, filter: only,
+    paint: {
+      // Hot yellow to red while it flares, then charcoal: a dark scar on the
+      // imagery, kept apart from the warm colours of the elk and mule deer.
+      'fill-color': ['interpolate', ['linear'], age, 0, '#ffe08a', 10, '#ff7a1a', 45, '#d2340f', 150, '#2a2220', 3650, '#1c1715'],
+      'fill-opacity': ['case', ['<', age, 0], 0,
+        ['interpolate', ['linear'], age, 0, 0.85, 45, 0.65, 150, 0.55, 3650, 0.35]],
+    } }, before);
+  map.addLayer({ id: 'fire-glow', type: 'line', source: 'fires', 'source-layer': MTBS_LAYER, filter: only,
+    paint: {
+      'line-color': ['interpolate', ['linear'], age, 0, '#fff0b0', 20, '#ff8a3d', 90, '#b0482a', 200, '#cfc4bc'],
+      'line-width': ['case', ['<', age, 0], 0,
+        ['interpolate', ['linear'], age, 0, 7, 45, 3, 200, 1.2]],
+      'line-blur': ['interpolate', ['linear'], age, 0, 5, 45, 2, 200, 0],
+      'line-opacity': ['case', ['<', age, 0], 0,
+        ['interpolate', ['linear'], age, 0, 1, 60, 0.75, 200, 0.6, 3650, 0.4]],
+    } }, before);
+}
+
 // ── Layers ────────────────────────────────────────────────────────────────────
 const fc = (features = []) => ({ type: 'FeatureCollection', features });
+
+// In years mode the network of all routes is a faint neutral white, so colour
+// is left to the few animals moving at once and to the fires.
+const speciesColor = () => ['match', ['get', 's'], ...Object.entries(SPECIES).flatMap(([k, s]) => [k, rgba(s.color, 1)]), '#fff'];
+const networkColor = () => MODE === 'years' ? '#e8eef0' : speciesColor();
+const networkOpacity = () => ['interpolate', ['linear'], ['zoom'],
+  5, MODE === 'years' ? 0.014 : 0.07, 10, MODE === 'years' ? 0.035 : 0.14];
 
 function networkData() {
   return fc(tracks.map(tr => {
@@ -258,10 +367,12 @@ function addLayers() {
   map.addLayer({ id: 'network', type: 'line', source: 'network',
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: {
-      'line-color': ['match', ['get', 's'], ...Object.entries(SPECIES).flatMap(([k, s]) => [k, rgba(s.color, 1)]), '#fff'],
-      'line-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.07, 10, 0.14],
+      'line-color': networkColor(),
+      'line-opacity': networkOpacity(),
       'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.2],
     } });
+
+  addFireLayers();
 
   map.addSource('pinch', { type: 'geojson', data: fc() });
   map.addLayer({ id: 'pinch-fill', type: 'fill', source: 'pinch', paint: {
@@ -305,7 +416,7 @@ function addLayers() {
 }
 
 // ── Clock ─────────────────────────────────────────────────────────────────────
-let T = +(P.get('t') || 30);
+let T = +(P.get('t') || (MODE === 'years' ? 0 : 30));
 let playing = !CAPTURE;
 const legend = document.getElementById('legend');
 const dateText = document.getElementById('date-text');
@@ -317,8 +428,9 @@ function render(t) {
   for (const k of Object.keys(SPECIES)) map.getSource(`trail-${k}`).setData(fc(trails[k]));
   map.getSource('heads').setData(fc(heads));
   map.getSource('pinch').setData(pinchData(heads));
+  updateFires(T);
   dateText.textContent = dateLabel(T);
-  scrub.value = T % YEAR;
+  scrub.value = T;
   legend.innerHTML = show.map(k => {
     const s = SPECIES[k];
     return `<div>${s.name} <span style="opacity:.6">${counts[k] || 0} moving</span><i style="color:${rgba(s.color, 1)};background:${rgba(s.color, 1)}"></i></div>`;
@@ -327,7 +439,7 @@ function render(t) {
 
 let last = null;
 function tick(now) {
-  if (playing && last !== null) render((T + speed * (now - last) / 1000) % YEAR);
+  if (playing && last !== null) render((T + speed * (now - last) / 1000) % period());
   last = now;
   requestAnimationFrame(tick);
 }
@@ -350,6 +462,8 @@ window.anim = {
   setCaption,
   setPinch(on) { pinchOn = !!on; render(T); },
   setTrail(days) { TRAIL = days; render(T); },
+  // 'season' or 'years'. Keeps the date when switching from years to season.
+  setMode(m) { setMode(m); },
   // f = { species: ['E','M'], herds: ['jackson'] or null }. Returns once the
   // network source has the new routes.
   setFilter(f) {
@@ -370,13 +484,36 @@ window.anim = {
   map,
 };
 
+function setMode(m, t) {
+  if (m === MODE) return;
+  const from = MODE;
+  MODE = m;
+  speed = DEFAULTS[m].speed; TRAIL = DEFAULTS[m].trail; LINGER = DEFAULTS[m].linger;
+  shiftTracks();
+  map.setPaintProperty('network', 'line-opacity', networkOpacity());
+  map.setPaintProperty('network', 'line-color', networkColor());
+  scrub.max = period();
+  document.getElementById('date-kind').textContent = m === 'years' ? 'Year' : 'Migration season';
+  document.getElementById('mode').textContent = m === 'years' ? 'Seasons' : 'Years';
+  // Years to season keeps the day of the migration year; season to years starts in 2000.
+  const day = from === 'years'
+    ? (((T - (Date.UTC(new Date(ORIGIN + T * DAY_MS).getUTCFullYear(), 7, 1) - ORIGIN) / DAY_MS) % YEAR) + YEAR) % YEAR
+    : 0;
+  render(t ?? day);
+}
+
+maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+
 window.anim.ready = (async () => {
-  await Promise.all([loadTracks(), loadPinch(), new Promise(r => map.on('load', r))]);
+  await Promise.all([loadTracks(), loadPinch(), loadFires(), new Promise(r => map.on('load', r))]);
+  scrub.max = period();
+  document.getElementById('date-kind').textContent = MODE === 'years' ? 'Year' : 'Migration season';
+  document.getElementById('mode').textContent = MODE === 'years' ? 'Seasons' : 'Years';
   map.setTerrain({ source: 'dem', exaggeration: 1.6 });
   addLayers();
   render(T);
   document.getElementById('status').textContent =
-    `${tracks.length} migrations · ${new Set(tracks.map(t => t.herd)).size} herds`;
+    `${tracks.length} tracks · ${new Set(tracks.map(t => t.herd)).size} herds`;
   if (!CAPTURE) requestAnimationFrame(tick);
   return true;
 })();
@@ -385,6 +522,7 @@ document.getElementById('play').onclick = (e) => {
   playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play';
 };
 scrub.oninput = () => render(+scrub.value);
+document.getElementById('mode').onclick = () => setMode(MODE === 'years' ? 'season' : 'years');
 </script>
 </body>
 </html>

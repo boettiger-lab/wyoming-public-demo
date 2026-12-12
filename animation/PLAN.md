@@ -168,3 +168,13 @@ Connected Landscapes team before the film names any place.
   film's framing through the device scale factor, cameras set from track extents, per-shot
   trail length, `--frames` for stills. One browser at a 1920x1080 viewport peaks at 2.85 GB.
   Added the `wyoming-migrations` host to the deployment.
+- 2026-12-12. GLEN trajectory trails and seasonal clock merged (SchmidtDSE/glen#614). Timed
+  Wyoming tracks published as a STAC GeoJSON asset (SchmidtDSE/geo-workflows#1164, #1165):
+  `public-usgs-ungulate-migration/ungulate-routes-wy-timed/collection.json`.
+- 2026-12-12. Years mode (`mode=years`, or the Years button): 2000 to 2024 in calendar order,
+  each track in its own year, at 30 days a second. MTBS burn perimeters that touch a Wyoming
+  route (`analysis/mtbs-fires.sql`, 164 fires from 2000 on) are drawn from the published
+  MTBS PMTiles. Each fire flares on its ignition date and cools to a charcoal scar with an ash
+  rim, through feature state. MTBS records no end date, so the flare's length is a visual
+  choice. The route network is faint white in this mode so that colour is left to moving
+  animals and to fire.
