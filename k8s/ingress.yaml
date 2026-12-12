@@ -17,8 +17,21 @@ spec:
   tls:
     - hosts:
         - wyoming-public-demo.nrp-nautilus.io
+        - wyoming-migrations.nrp-nautilus.io
   rules:
     - host: wyoming-public-demo.nrp-nautilus.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wyoming-public-demo
+                port:
+                  number: 80
+    # The animated migration map (animation/ in this repo). The same pod serves
+    # it; nginx picks the server block by host name (see configmap.yaml).
+    - host: wyoming-migrations.nrp-nautilus.io
       http:
         paths:
           - path: /

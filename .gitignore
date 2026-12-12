@@ -3,3 +3,5 @@
 # Editor / notebook artifacts
 .ipynb_checkpoints/
 .vscode/
+animation/data/*.json
+__pycache__/
