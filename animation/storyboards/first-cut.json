@@ -1,0 +1,197 @@
+{
+  "title": "Wyoming migrations first cut",
+  "notes": "Clock days count from 1 August. Cameras come from the 5th to 95th percentile extents of each shot's tracks. Captions use figures computed from data/tracks.json: Sublette pronghorn spring start-to-end distance up to 230 km.",
+  "query": "?capture=1",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "trail": 7,
+  "shots": [
+    {
+      "seconds": 9,
+      "clock": [
+        55,
+        95
+      ],
+      "camera": [
+        {
+          "center": [
+            -109.35,
+            42.95
+          ],
+          "zoom": 7.1,
+          "pitch": 30,
+          "bearing": 0
+        },
+        {
+          "center": [
+            -109.5,
+            43.1
+          ],
+          "zoom": 7.3,
+          "pitch": 42,
+          "bearing": -6
+        }
+      ],
+      "caption": "Each fall, elk, mule deer and pronghorn leave the mountains of western Wyoming for lower winter range."
+    },
+    {
+      "seconds": 9,
+      "clock": [
+        235,
+        285
+      ],
+      "camera": [
+        {
+          "center": [
+            -109.5,
+            43.1
+          ],
+          "zoom": 7.3,
+          "pitch": 42,
+          "bearing": -6
+        },
+        {
+          "center": [
+            -109.8,
+            43.15
+          ],
+          "zoom": 7.5,
+          "pitch": 50,
+          "bearing": -10
+        }
+      ],
+      "caption": "In spring they return, following new plant growth upslope."
+    },
+    {
+      "seconds": 12,
+      "clock": [
+        255,
+        300
+      ],
+      "trail": 4,
+      "filter": {
+        "species": [
+          "E"
+        ],
+        "herds": [
+          "jackson"
+        ]
+      },
+      "camera": [
+        {
+          "center": [
+            -109.8,
+            43.15
+          ],
+          "zoom": 7.5,
+          "pitch": 50,
+          "bearing": -10
+        },
+        {
+          "center": [
+            -110.6,
+            43.62
+          ],
+          "zoom": 9.05,
+          "pitch": 56,
+          "bearing": -4
+        },
+        {
+          "center": [
+            -110.6,
+            43.68
+          ],
+          "zoom": 9.2,
+          "pitch": 58,
+          "bearing": 2
+        }
+      ],
+      "caption": "Elk of the Jackson herd, collared from 2005 to 2018, leave the valley floor for Grand Teton and Yellowstone.",
+      "caption_in": 3.5
+    },
+    {
+      "seconds": 12,
+      "clock": [
+        225,
+        290
+      ],
+      "filter": {
+        "species": [
+          "P"
+        ],
+        "herds": [
+          "sublette"
+        ]
+      },
+      "camera": [
+        {
+          "center": [
+            -110.6,
+            43.68
+          ],
+          "zoom": 9.2,
+          "pitch": 58,
+          "bearing": 2
+        },
+        {
+          "center": [
+            -109.95,
+            42.78
+          ],
+          "zoom": 8.0,
+          "pitch": 50,
+          "bearing": -12
+        },
+        {
+          "center": [
+            -110.0,
+            42.86
+          ],
+          "zoom": 8.1,
+          "pitch": 54,
+          "bearing": -18
+        }
+      ],
+      "caption": "Pronghorn of the Sublette herd travel as far as 230 km from the Green River basin to Grand Teton.",
+      "caption_in": 3.5
+    },
+    {
+      "seconds": 10,
+      "clock": [
+        290,
+        330
+      ],
+      "filter": {
+        "species": [
+          "E",
+          "M",
+          "P"
+        ],
+        "herds": null
+      },
+      "camera": [
+        {
+          "center": [
+            -110.0,
+            42.86
+          ],
+          "zoom": 8.1,
+          "pitch": 54,
+          "bearing": -18
+        },
+        {
+          "center": [
+            -109.4,
+            43.0
+          ],
+          "zoom": 7.2,
+          "pitch": 38,
+          "bearing": -4
+        }
+      ],
+      "caption": "Data from the USGS series Ungulate Migrations of the Western United States.",
+      "caption_in": 4
+    }
+  ]
+}
