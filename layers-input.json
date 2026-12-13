@@ -226,6 +226,67 @@
       ]
     },
     {
+      "collection_id": "usgs-ungulate-migration/ungulate-routes-wy-timed",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-usgs-ungulate-migration/ungulate-routes-wy-timed/collection.json",
+      "assets": [
+        {
+          "id": "ungulate-routes-wy-timed-geojson",
+          "display_name": "Ungulate Migrations (animated)",
+          "group": "Wildlife Habitat",
+          "visible": false,
+          "animation": {
+            "type": "trajectory",
+            "timestamp_field": "timestamps",
+            "id_field": "track_id",
+            "cycle": "year",
+            "cycle_start": "08-01",
+            "duration_seconds": 120,
+            "show_idle": false,
+            "show_track_line": false,
+            "show_labels": false,
+            "trail_hours": 168,
+            "dot_radius": 3
+          },
+          "default_style": {
+            "line-color": [
+              "match",
+              [
+                "get",
+                "species"
+              ],
+              "Elk",
+              "#ff8a5c",
+              "MuleDeer",
+              "#ffce54",
+              "Pronghorn",
+              "#68d8ff",
+              "Moose",
+              "#b0f078",
+              "#ffffff"
+            ],
+            "circle-color": [
+              "match",
+              [
+                "get",
+                "species"
+              ],
+              "Elk",
+              "#ff8a5c",
+              "MuleDeer",
+              "#ffce54",
+              "Pronghorn",
+              "#68d8ff",
+              "Moose",
+              "#b0f078",
+              "#ffffff"
+            ],
+            "circle-blur": 0.6,
+            "circle-stroke-width": 0
+          }
+        }
+      ]
+    },
+    {
       "collection_id": "blm-surface-management-agency",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-blm/surface-management-agency/stac-collection.json",
       "assets": [
