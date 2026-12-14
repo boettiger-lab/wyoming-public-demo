@@ -33,7 +33,8 @@ ENDPOINT = "https://s3.carlboettiger.info"   # the cirrus RustFS
 BUCKET = "glen-videos"
 REMOTE = "mirror"
 # SwiftShader uses about two cores per worker. The first cirrus run held 16
-# workers in about 12 Gi, so a worker is budgeted 1.5 Gi here.
+# workers in about 12 Gi, but the 4 Gi shared-memory volume counts against the limit too;
+# four workers OOMed in 8 Gi on 14 December 2026, so a worker is budgeted 3 Gi.
 
 ap = argparse.ArgumentParser()
 ap.add_argument("ref")
@@ -46,7 +47,7 @@ ap.add_argument("--gpu", metavar="PRODUCT", nargs="?", const="Quadro-RTX-8000-SH
                 help="draw on one GPU slice (default an RTX 8000) instead of SwiftShader")
 ap.add_argument("--frames", help="test: render only these frames, e.g. 150-209,2460-2489, and upload them")
 a = ap.parse_args()
-WORKERS, CPU, MEM = a.workers, a.cpu or (a.workers if a.gpu else 2 * a.workers), f"{max(8, round(1.5 * a.workers))}Gi"
+WORKERS, CPU, MEM = a.workers, a.cpu or (a.workers if a.gpu else 2 * a.workers), f"{max(12, 3 * a.workers)}Gi"
 name = Path(a.storyboard).stem
 GPU_TAG = ("-gb10" if "GB10" in a.gpu else "-rtx8000" if "RTX-8000" in a.gpu else "-gpu") if a.gpu else ""
 jobset = f"film-{name}-{a.ref[:7]}-w{a.workers}{GPU_TAG}" + ("-test" if a.frames else "")
