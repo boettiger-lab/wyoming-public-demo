@@ -320,7 +320,7 @@ async def worker(wid, url, frames, queue, progress, out, size, scale, on_frame=N
                         current_filter = json.dumps(f["filter"])
                     await page.evaluate(
                         """f => { window.anim.setState(f.state); window.anim.setTrail(f.trail); window.anim.setWolfTrail(f.wolfTrail);
-                                  window.anim.jumpTo(f.cam); window.anim.setTime(f.t); window.anim.setCaption(f.caption, f.op); }""", f)
+                                  window.anim.setPinch(f.pinch); window.anim.jumpTo(f.cam); window.anim.setTime(f.t); window.anim.setCaption(f.caption, f.op); }""", f)
                     await page.evaluate("window.anim.frameReady()")
                     await page.screenshot(path=str(path), type="jpeg", quality=93)
                     progress["done"] += 1

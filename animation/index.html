@@ -328,7 +328,6 @@ let pinch = [];             // { cell, species, herd, migrations, ring }
 let pinchOn = P.has('pinch');
 
 async function loadPinch() {
-  if (!pinchOn) return;
   const rows = (await fetch('analysis/pinch-cells.csv').then(r => r.text())).trim().split('\n').slice(1);
   const byCell = new Map();
   for (const row of rows) {
@@ -347,7 +346,8 @@ function pinchData(heads) {
     const c = h3.latLngToCell(y, x, 8);
     inside.set(c, (inside.get(c) || 0) + h.properties.a);
   }
-  return fc(pinch.map(p => ({ type: 'Feature',
+  const mine = herds ? pinch.filter(p => herds.some(h => p.herd.toLowerCase().includes(h))) : pinch;
+  return fc(mine.map(p => ({ type: 'Feature',
     properties: { heat: Math.min(1, (inside.get(p.cell) || 0) / 3) },
     geometry: { type: 'Polygon', coordinates: [p.ring] } })));
 }
@@ -657,6 +657,27 @@ function addFilmLayers() {
     filter: gap12, layout: { visibility: 'none' },
     paint: { 'line-color': LAND[1].color, 'line-opacity': 0,
              'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 10, 1.6] } });
+  // Then and now, for the shots about development: Landsat in 1985 (NASA GIBS,
+  // WELD annual mosaic), Esri imagery at full resolution, and the developed
+  // classes of Annual NLCD (21-24) in 1985 and 2025 through TiTiler.
+  map.addSource('landsat-1985', { type: 'raster', tileSize: 256, maxzoom: 12,
+    tiles: ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual/default/1985-12-01/GoogleMapsCompatible_Level12/{z}/{y}/{x}.jpg'],
+    attribution: 'Landsat 1985: NASA GIBS (WELD)' });
+  map.addLayer({ id: 'landsat-1985', type: 'raster', source: 'landsat-1985', layout: { visibility: 'none' },
+    paint: { 'raster-opacity': 0, 'raster-fade-duration': 0, 'raster-brightness-max': 0.8 } }, 'hillshade');
+  map.addSource('imagery-hi', { type: 'raster', tileSize: 256, maxzoom: 17,
+    tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] });
+  map.addLayer({ id: 'imagery-hi', type: 'raster', source: 'imagery-hi', layout: { visibility: 'none' },
+    paint: { 'raster-opacity': 0, 'raster-fade-duration': 0, 'raster-brightness-max': 0.75, 'raster-saturation': -0.15 } }, 'hillshade');
+  const devMap = encodeURIComponent(JSON.stringify({ 21: [255, 150, 120, 200], 22: [255, 90, 70, 230], 23: [235, 40, 40, 245], 24: [170, 0, 0, 255] }));
+  for (const yr of [1985, 2025]) {
+    const cog = encodeURIComponent(`https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/nlcd-${yr}-cog.tif`);
+    map.addSource(`dev-${yr}`, { type: 'raster', tileSize: 256, maxzoom: 13,
+      tiles: [`https://titiler.nrp-nautilus.io/cog/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=${cog}&colormap=${devMap}`],
+      attribution: 'Annual NLCD: USGS' });
+    map.addLayer({ id: `dev-${yr}`, type: 'raster', source: `dev-${yr}`, layout: { visibility: 'none' },
+      paint: { 'raster-opacity': 0, 'raster-fade-duration': 0, 'raster-resampling': 'nearest' } }, 'network');
+  }
   map.addSource('h3grid', { type: 'geojson', data: fc() });
   map.addLayer({ id: 'h3grid', type: 'line', source: 'h3grid', layout: { visibility: 'none' },
     paint: { 'line-color': '#ffffff', 'line-opacity': 0,
@@ -674,6 +695,14 @@ function panelHtml(kind) {
     return `<h3>Elk migration days by land ownership</h3><p>Elk on Wyoming routes spend ${Math.round(rows[0].pct)}% of their migration days on GAP 1 or 2 protected land and ${Math.round(priv)}% on private land.</p>
       <table><tr style="opacity:.6"><td>Land</td><td class="n">Days</td><td></td></tr>${body}</table>
       <div class="foot">Each migration's days are shared evenly among the H3 cells its route crosses. Winter and summer range are not counted. Ownership from PAD-US 4.1; routes from the USGS ungulate migration corridors, 2000 to 2024.</div>`;
+  }
+  if (kind === 'dev') {
+    return `<h3>Development on the Red Desert to Hoback routes</h3><p>Developed land on the H3 cells the herd's routes cross grew 44% between 1985 and 2025, and most of the growth is around Pinedale.</p>
+      <table><tr style="opacity:.6"><td>Route cells</td><td class="n">1985</td><td class="n">2025</td></tr>
+      <tr><td>All of the herd's routes</td><td class="n">22.1 km²</td><td class="n">31.8 km²</td></tr>
+      <tr><td>Near Pinedale</td><td class="n">1.1 km²</td><td class="n">2.7 km²</td></tr></table>
+      <p>87% of the herd's 377 recorded migrations pass through the same ten private cells, about 7.6 km² in all.</p>
+      <div class="foot">Developed classes 21 to 24 of Annual NLCD on the resolution-8 cells of the USGS routes; near Pinedale is the resolution-6 cell over the town. Private land from the BLM Surface Management Agency map; a cell counts as private when any private parcel falls in it, so the share is an upper bound. Cells are not parcels.</div>`;
   }
   const rows = burnedRows.map(r => ({ w: +r.evt, a: +r.burned_acres, on: +r.on_routes_acres }));
   const total = rows.reduce((s, r) => s + r.a, 0);
@@ -720,6 +749,13 @@ function setState(st) {
   // Fades the animated layers, for the shots about the habitat map.
   const anim = st.animOpacity ?? 1;
   for (const id of ['fire-fill', 'fire-glow']) map.setLayoutProperty(id, 'visibility', anim > 0.01 ? 'visible' : 'none');
+  for (const [k, id] of [['landsat', 'landsat-1985'], ['hires', 'imagery-hi'], ['dev1985', 'dev-1985'], ['dev2025', 'dev-2025']]) {
+    const o = st[k] || 0;
+    map.setLayoutProperty(id, 'visibility', o > 0 ? 'visible' : 'none');
+    map.setPaintProperty(id, 'raster-opacity', o);
+  }
+  // Scales the seasonal imagery, so sharper imagery can show through.
+  if (changed('dailyOp')) { dailyMult = st.dailyOp ?? 1; for (const sl of dailySlots) sl.op = null; filmState.dailyOp = st.dailyOp; updateDaily(T); }
   const panel = document.getElementById('panel');
   if (changed('panel')) panel.innerHTML = st.panel ? panelHtml(st.panel) : '';
   panel.style.opacity = st.panelOp || 0;
@@ -850,6 +886,7 @@ const DAILY_OPACITY = NDVI ? 0.85 : 0.7;
 // date has gone gets the next date through setTiles. Sources are never removed,
 // since removing one while its tiles load leaves MapLibre with tiles that never finish.
 const dailySlots = [];   // { id, date, op }
+let dailyMult = 1;
 function dailyDate(t) {
   // Season mode shows the 2021 fire season, so its imagery is from 2021.
   const day = Math.floor(MODE === 'years' ? t : t + FIRE_YEAR);
@@ -864,7 +901,7 @@ function updateDaily(t) {
   // The later date fades in over the earlier one. These two opacities keep the
   // Esri imagery's share at 1 - DAILY_OPACITY through the crossfade: the top layer
   // at a = A f, the bottom at A (1 - f) / (1 - A f).
-  const A = DAILY_OPACITY;
+  const A = DAILY_OPACITY * dailyMult;
   const want = [[dailyDate(d0), Math.round(1000 * A * (1 - f) / (1 - A * f)) / 1000],
                 [dailyDate(d0 + DAILY_STEP), Math.round(1000 * A * f) / 1000]];
   if (!dailySlots.length) {
