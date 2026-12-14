@@ -129,7 +129,9 @@
  *   capture=1         no autoplay and no controls; frames are driven by window.anim
  *   tour=1            start the tour (storyboards/wyoming-season.json) on load
  *   daily=modis       daily satellite imagery for the date on the clock, from
- *                     NASA GIBS (modis: Terra from 2000; viirs: Suomi NPP from 2012)
+ *                     NASA GIBS (modis: Terra from 2000; viirs: Suomi NPP from 2012;
+ *                     ndvi: MODIS Terra 16-day NDVI, cloud-free, snow in white)
+ *   fires=21163       name only these fires (MTBS _cng_fid) in the fire box
  */
 const P = new URLSearchParams(location.search);
 const CAPTURE = P.has('capture');
@@ -142,6 +144,7 @@ const SPECIES = {
   O: { name: 'Moose',     color: [176, 240, 120] },
 };
 const SHOW = (P.get('species') || 'E,M,P').split(',');
+const FIRE_IDS = P.get('fires') ? new Set(P.get('fires').split(',').map(Number)) : null;
 const HERDS = P.get('herds') ? P.get('herds').toLowerCase().split(',') : null;
 // Two clocks. "season" folds every year onto one year from 1 January, so T is
 // the day of the year. "years" runs in calendar order, so T is days
@@ -408,14 +411,14 @@ function updateFires(T) {
     }
   }
   const box = document.getElementById('fires');
-  const burning = list.filter(f => Tf >= f.ig && Tf <= f.end)
+  const burning = list.filter(f => Tf >= f.ig && Tf <= f.end && (!FIRE_IDS || FIRE_IDS.has(f.id)))
     .sort((a, b) => b.acres - a.acres).slice(0, 3);
   const past = list.filter(f => f.ig <= Tf);
   const acres = past.reduce((a, f) => a + f.acres, 0);
   box.innerHTML = burning.map(f =>
     `<div><b>${f.name}</b> fire, ${f.acres.toLocaleString()} acres</div>`).join('') +
     (years ? `<div style="opacity:.65">${past.length} fires on migration routes since 2000, ${Math.round(acres / 1000).toLocaleString()} thousand acres</div>`
-           : past.length ? `<div style="opacity:.65">${past.length} fires on migration routes in 2018, ${Math.round(acres / 1000).toLocaleString()} thousand acres</div>` : '');
+           : past.length && !FIRE_IDS ? `<div style="opacity:.65">${past.length} fires on migration routes in 2018, ${Math.round(acres / 1000).toLocaleString()} thousand acres</div>` : '');
 }
 
 function addFireLayers(before) {
@@ -832,12 +835,17 @@ function render(t) {
 // clouds and smoke, at about 250 m. Dates DAILY_STEP days apart crossfade, so
 // the clouds change smoothly rather than every day. The layer fades out between
 // zoom 7 and 9.5, where the Esri imagery below is much sharper.
+// ndvi is the MODIS 16-day NDVI composite instead: cloud-free, with snow in
+// white and bare ground in tan, so the snowline and the green-up show at every
+// zoom. It covers the Esri imagery almost fully and does not fade with zoom.
+const NDVI = P.get('daily') === 'ndvi';
 const DAILY = { modis: 'MODIS_Terra_CorrectedReflectance_TrueColor',
-                viirs: 'VIIRS_SNPP_CorrectedReflectance_TrueColor' }[P.get('daily')];
-const DAILY_STEP = 3;
+                viirs: 'VIIRS_SNPP_CorrectedReflectance_TrueColor',
+                ndvi: 'MODIS_Terra_L3_NDVI_16Day' }[P.get('daily')];
+const DAILY_STEP = NDVI ? 16 : 3;
 // The daily imagery covers the Esri imagery at this opacity, so thin cloud and
 // smoke read as a veil over the ground rather than hiding it.
-const DAILY_OPACITY = 0.7;
+const DAILY_OPACITY = NDVI ? 0.85 : 0.7;
 // Two layers hold the two dates; when the clock passes a step, the layer whose
 // date has gone gets the next date through setTiles. Sources are never removed,
 // since removing one while its tiles load leaves MapLibre with tiles that never finish.
@@ -848,7 +856,7 @@ function dailyDate(t) {
   return new Date(ORIGIN + day * DAY_MS).toISOString().slice(0, 10);
 }
 const dailyTiles = (date) =>
-  [`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${DAILY}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`];
+  [`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${DAILY}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.${NDVI ? 'png' : 'jpg'}`];
 function updateDaily(t) {
   if (!DAILY) return;
   const d0 = Math.floor(t / DAILY_STEP) * DAILY_STEP;
@@ -865,7 +873,7 @@ function updateDaily(t) {
       map.addSource(id, { type: 'raster', tileSize: 256, maxzoom: 9, tiles: dailyTiles(date),
                           attribution: 'Daily imagery: NASA GIBS' });
       map.addLayer({ id, type: 'raster', source: id,
-        paint: { 'raster-brightness-max': 0.7, 'raster-saturation': -0.15, 'raster-contrast': 0.05,
+        paint: { 'raster-brightness-max': NDVI ? 0.85 : 0.7, 'raster-saturation': NDVI ? -0.3 : -0.15, 'raster-contrast': 0.05,
                  'raster-fade-duration': 0 } }, 'hillshade');
       dailySlots.push({ id, date, op: null });
     }
@@ -882,7 +890,7 @@ function updateDaily(t) {
   map.moveLayer(slots[0].id, slots[1].id);
   for (const [i, [, a]] of want.entries()) {
     if (slots[i].op !== a) {
-      map.setPaintProperty(slots[i].id, 'raster-opacity', ['interpolate', ['linear'], ['zoom'], 7, a, 9.5, 0]);
+      map.setPaintProperty(slots[i].id, 'raster-opacity', NDVI ? a : ['interpolate', ['linear'], ['zoom'], 7, a, 9.5, 0]);
       slots[i].op = a;
     }
   }

@@ -97,6 +97,30 @@ def camera_at(cams, u):
     }
 
 
+def camera_on_clock(cams, t):
+    """Camera keyed to the clock: each keyframe has a clock day "t", and the
+    camera follows a Catmull-Rom curve through them, so it keeps pace with
+    animals whose position on each day is known."""
+    ts = [c["t"] for c in cams]
+    if t <= ts[0]:
+        return {k: v for k, v in cams[0].items() if k != "t"}
+    if t >= ts[-1]:
+        return {k: v for k, v in cams[-1].items() if k != "t"}
+    i = max(j for j in range(len(ts) - 1) if ts[j] <= t)
+    w = (t - ts[i]) / (ts[i + 1] - ts[i])
+    p = [cams[max(i - 1, 0)], cams[i], cams[i + 1], cams[min(i + 2, len(cams) - 1)]]
+
+    def cr(v0, v1, v2, v3):
+        return 0.5 * (2 * v1 + (v2 - v0) * w + (2 * v0 - 5 * v1 + 4 * v2 - v3) * w * w
+                      + (3 * v1 - v0 - 3 * v2 + v3) * w ** 3)
+
+    xy = [mercator(*c["center"]) for c in p]
+    return {
+        "center": list(unmercator(cr(*[q[0] for q in xy]), cr(*[q[1] for q in xy]))),
+        **{k: cr(*[c.get(k, 0) for c in p]) for k in ("zoom", "pitch", "bearing")},
+    }
+
+
 def fade_at(f, secs, length):
     # A list of [a, b, t0, t1] segments plays them in turn.
     if isinstance(f[0], list):
@@ -126,7 +150,8 @@ def plan_frames(board, fps):
                 op = min(1.0, max(0.0, (secs - c_in) / CAPTION_FADE), max(0.0, (c_out - secs) / CAPTION_FADE))
             frames.append({
                 "t": lerp(c0, c1, u),
-                "cam": camera_at(shot["camera"], u),
+                "cam": (camera_on_clock(shot["camera"], lerp(c0, c1, u)) if "t" in shot["camera"][0]
+                        else camera_at(shot["camera"], u)),
                 "caption": cap or "",
                 "op": round(op, 3),
                 "filter": shot.get("filter"),

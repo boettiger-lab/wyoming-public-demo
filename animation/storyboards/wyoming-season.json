@@ -1,7 +1,7 @@
 {
- "title": "Ungulate migrations and the 2018 fire season in Wyoming",
- "notes": "Season mode: clock days count from 1 January. Migrations are from every collared year (2000-2024) and fires from 2018. Figures come from analysis/film.sql and the CSVs beside it. H3 cell areas: res 6 about 36 km2, res 7 5.2 km2, res 8 0.74 km2, res 9 0.11 km2, res 10 0.015 km2.",
- "query": "?capture=1&mode=season&daily=viirs",
+ "title": "A year with the Red Desert to Hoback mule deer",
+ "notes": "Season mode: clock days count from 1 January. The herd's migrations are from 2010 to 2018 and the fires and vegetation index from 2018. Camera keyframes with a clock day t follow the median position of the herd's long-distance migrants (routes spanning more than 0.9 degrees of latitude) on that day. Figures come from analysis/film.sql and the CSVs beside it. H3 cell areas: res 6 about 36 km2, res 7 5.2 km2, res 8 0.74 km2, res 9 0.11 km2, res 10 0.015 km2.",
+ "query": "?capture=1&mode=season&daily=ndvi&fires=21163",
  "fps": 30,
  "width": 1920,
  "height": 1080,
@@ -29,11 +29,19 @@
  "shots": [
   {
    "id": "globe",
-   "seconds": 13,
+   "seconds": 8,
    "clock": [
-    75,
-    110
+    50,
+    66
    ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
    "camera": [
     {
      "center": [
@@ -46,198 +54,491 @@
     },
     {
      "center": [
-      -106.5,
-      41.5
+      -107,
+      41
      ],
-     "zoom": 3.4,
-     "pitch": 10,
-     "bearing": 0
+     "zoom": 4.6,
+     "pitch": 22,
+     "bearing": -12
     },
     {
      "center": [
-      -109.4,
-      42.6
+      -108.95,
+      41.88
      ],
-     "zoom": 5.7,
-     "pitch": 30,
-     "bearing": -6
+     "zoom": 8.4,
+     "pitch": 55,
+     "bearing": -35
     }
    ],
-   "caption": "Ungulate migrations recorded in Wyoming from 2000 to 2024 and the fires of 2018 play here on one calendar year.",
+   "caption": "One herd through one year: the Red Desert to Hoback mule deer, from 377 collared migrations recorded between 2010 and 2018.",
+   "caption_in": 1.2
+  },
+  {
+   "id": "winter",
+   "seconds": 7,
+   "clock": [
+    66,
+    90
+   ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
+   "camera": [
+    {
+     "t": 66,
+     "center": [
+      -108.95,
+      41.88
+     ],
+     "zoom": 8.4,
+     "pitch": 55,
+     "bearing": -35
+    },
+    {
+     "t": 90,
+     "center": [
+      -109.0,
+      41.95
+     ],
+     "zoom": 8.7,
+     "pitch": 57,
+     "bearing": -35
+    },
+    {
+     "t": 102,
+     "center": [
+      -109.06,
+      42.1
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -35
+    }
+   ],
+   "caption": "The ground is NASA's 16-day vegetation index for 2018. Snow is white, bare ground tan and growing plants green.",
+   "caption_in": 0.6
+  },
+  {
+   "id": "spring-a",
+   "seconds": 16,
+   "clock": [
+    90,
+    130
+   ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
+   "camera": [
+    {
+     "t": 66,
+     "center": [
+      -108.95,
+      41.88
+     ],
+     "zoom": 8.4,
+     "pitch": 55,
+     "bearing": -35
+    },
+    {
+     "t": 90,
+     "center": [
+      -109.0,
+      41.95
+     ],
+     "zoom": 8.7,
+     "pitch": 57,
+     "bearing": -35
+    },
+    {
+     "t": 102,
+     "center": [
+      -109.06,
+      42.1
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -35
+    },
+    {
+     "t": 112,
+     "center": [
+      -109.22,
+      42.42
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -36
+    },
+    {
+     "t": 122,
+     "center": [
+      -109.44,
+      42.66
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -38
+    },
+    {
+     "t": 132,
+     "center": [
+      -109.63,
+      42.81
+     ],
+     "zoom": 8.9,
+     "pitch": 58,
+     "bearing": -38
+    }
+   ],
+   "caption": "As the snow melts, new growth spreads north and uphill, and the deer move with it.",
    "caption_in": 1.5
   },
   {
-   "id": "spring",
-   "seconds": 14,
+   "id": "spring-b",
+   "seconds": 16,
    "clock": [
-    110,
-    165
+    130,
+    172
    ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
    "camera": [
     {
+     "t": 122,
+     "center": [
+      -109.44,
+      42.66
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -38
+    },
+    {
+     "t": 132,
+     "center": [
+      -109.63,
+      42.81
+     ],
+     "zoom": 8.9,
+     "pitch": 58,
+     "bearing": -38
+    },
+    {
+     "t": 144,
+     "center": [
+      -109.83,
+      42.96
+     ],
+     "zoom": 9.0,
+     "pitch": 58,
+     "bearing": -36
+    },
+    {
+     "t": 160,
+     "center": [
+      -110.05,
+      43.05
+     ],
+     "zoom": 9.1,
+     "pitch": 60,
+     "bearing": -30
+    },
+    {
+     "t": 172,
+     "center": [
+      -110.25,
+      43.1
+     ],
+     "zoom": 9.2,
+     "pitch": 60,
+     "bearing": -25
+    },
+    {
+     "t": 200,
+     "center": [
+      -110.33,
+      43.1
+     ],
+     "zoom": 9.3,
+     "pitch": 62,
+     "bearing": -15
+    }
+   ],
+   "caption": "Half of these migrations cover more than 100 miles each way, to summer range in the Hoback Basin and the Wyoming Range.",
+   "caption_in": 1.5
+  },
+  {
+   "id": "summer",
+   "seconds": 8,
+   "clock": [
+    172,
+    250
+   ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
+   "camera": [
+    {
+     "t": 160,
+     "center": [
+      -110.05,
+      43.05
+     ],
+     "zoom": 9.1,
+     "pitch": 60,
+     "bearing": -30
+    },
+    {
+     "t": 172,
+     "center": [
+      -110.25,
+      43.1
+     ],
+     "zoom": 9.2,
+     "pitch": 60,
+     "bearing": -25
+    },
+    {
+     "t": 200,
+     "center": [
+      -110.33,
+      43.1
+     ],
+     "zoom": 9.3,
+     "pitch": 62,
+     "bearing": -15
+    },
+    {
+     "t": 235,
+     "center": [
+      -110.38,
+      43.07
+     ],
+     "zoom": 9.4,
+     "pitch": 62,
+     "bearing": -5
+    },
+    {
+     "t": 250,
+     "center": [
+      -110.4,
+      43.06
+     ],
+     "zoom": 9.4,
+     "pitch": 62,
+     "bearing": 0
+    },
+    {
+     "t": 265,
+     "center": [
+      -110.4,
+      43.06
+     ],
+     "zoom": 9.3,
+     "pitch": 62,
+     "bearing": 70
+    }
+   ],
+   "caption": "The records cover the migrations only, so the deer drop out of view while they stay on summer range.",
+   "caption_in": 1
+  },
+  {
+   "id": "roosevelt",
+   "seconds": 12,
+   "clock": [
+    250,
+    280
+   ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
+   "camera": [
+    {
+     "t": 235,
+     "center": [
+      -110.38,
+      43.07
+     ],
+     "zoom": 9.4,
+     "pitch": 62,
+     "bearing": -5
+    },
+    {
+     "t": 250,
+     "center": [
+      -110.4,
+      43.06
+     ],
+     "zoom": 9.4,
+     "pitch": 62,
+     "bearing": 0
+    },
+    {
+     "t": 265,
+     "center": [
+      -110.4,
+      43.06
+     ],
+     "zoom": 9.3,
+     "pitch": 62,
+     "bearing": 70
+    },
+    {
+     "t": 280,
+     "center": [
+      -110.25,
+      43.05
+     ],
+     "zoom": 9.1,
+     "pitch": 60,
+     "bearing": 140
+    },
+    {
+     "t": 292,
+     "center": [
+      -109.8,
+      42.85
+     ],
+     "zoom": 8.9,
+     "pitch": 58,
+     "bearing": 145
+    }
+   ],
+   "caption": "The Roosevelt fire starts on 15 September and burns 55,000 acres across the herd's routes in the Hoback Basin.",
+   "caption_in": 2
+  },
+  {
+   "id": "autumn",
+   "seconds": 18,
+   "clock": [
+    280,
+    340
+   ],
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   },
+   "camera": [
+    {
+     "t": 265,
+     "center": [
+      -110.4,
+      43.06
+     ],
+     "zoom": 9.3,
+     "pitch": 62,
+     "bearing": 70
+    },
+    {
+     "t": 280,
+     "center": [
+      -110.25,
+      43.05
+     ],
+     "zoom": 9.1,
+     "pitch": 60,
+     "bearing": 140
+    },
+    {
+     "t": 292,
+     "center": [
+      -109.8,
+      42.85
+     ],
+     "zoom": 8.9,
+     "pitch": 58,
+     "bearing": 145
+    },
+    {
+     "t": 304,
      "center": [
       -109.4,
       42.6
      ],
-     "zoom": 5.7,
-     "pitch": 30,
-     "bearing": -6
-    },
-    {
-     "center": [
-      -109.9,
-      42.75
-     ],
-     "zoom": 6.9,
-     "pitch": 45,
-     "bearing": -10
-    },
-    {
-     "center": [
-      -110.1,
-      42.9
-     ],
-     "zoom": 7.5,
-     "pitch": 52,
-     "bearing": -12
-    }
-   ],
-   "caption": "In spring the herds leave the desert basins for summer range in the mountains, following the snow as it melts.",
-   "caption_in": 2
-  },
-  {
-   "id": "hoback",
-   "seconds": 12,
-   "clock": [
-    165,
-    240
-   ],
-   "camera": [
-    {
-     "center": [
-      -110.1,
-      42.9
-     ],
-     "zoom": 7.5,
-     "pitch": 52,
-     "bearing": -12
-    },
-    {
-     "center": [
-      -110.35,
-      43.0
-     ],
      "zoom": 8.8,
-     "pitch": 62,
-     "bearing": -6
+     "pitch": 57,
+     "bearing": 145
     },
     {
+     "t": 318,
      "center": [
-      -110.45,
-      42.98
+      -109.22,
+      42.5
      ],
-     "zoom": 9.6,
-     "pitch": 66,
-     "bearing": 0
+     "zoom": 8.7,
+     "pitch": 56,
+     "bearing": 145
+    },
+    {
+     "t": 340,
+     "center": [
+      -109.15,
+      42.45
+     ],
+     "zoom": 8.5,
+     "pitch": 55,
+     "bearing": 145
     }
    ],
-   "caption": "Mule deer of the Red Desert to Hoback herd travel about 150 miles each way to summer in the Hoback Basin.",
-   "caption_in": 2
-  },
-  {
-   "id": "roosevelt",
-   "seconds": 13,
-   "clock": [
-    240,
-    280
-   ],
-   "camera": [
-    {
-     "center": [
-      -110.45,
-      42.98
-     ],
-     "zoom": 9.6,
-     "pitch": 66,
-     "bearing": 0
-    },
-    {
-     "center": [
-      -110.4,
-      43.02
-     ],
-     "zoom": 9.4,
-     "pitch": 66,
-     "bearing": 30
-    }
-   ],
-   "caption": "The Roosevelt fire starts on 15 September and burns 55,000 acres of the Hoback Basin in two weeks.",
-   "caption_in": 3
-  },
-  {
-   "id": "autumn",
-   "seconds": 12,
-   "clock": [
-    280,
-    335
-   ],
-   "camera": [
-    {
-     "center": [
-      -110.4,
-      43.02
-     ],
-     "zoom": 9.4,
-     "pitch": 66,
-     "bearing": 30
-    },
-    {
-     "center": [
-      -110.2,
-      42.9
-     ],
-     "zoom": 7.8,
-     "pitch": 50,
-     "bearing": 10
-    },
-    {
-     "center": [
-      -110.1,
-      42.95
-     ],
-     "zoom": 7.0,
-     "pitch": 42,
-     "bearing": 0
-    }
-   ],
-   "caption": "In autumn the herds return to winter range ahead of the snow.",
+   "caption": "In October and November snow returns to the high country, and the deer go back to the desert.",
    "caption_in": 2
   },
   {
    "id": "grid-in",
    "seconds": 16,
    "clock": [
-    335,
-    339
+    340,
+    344
    ],
    "camera": [
     {
      "center": [
-      -110.1,
-      42.95
+      -109.15,
+      42.45
      ],
-     "zoom": 7.0,
-     "pitch": 42,
-     "bearing": 0
+     "zoom": 8.5,
+     "pitch": 55,
+     "bearing": 145
     },
     {
      "center": [
-      -110.35,
-      43.04
+      -110.0,
+      42.9
      ],
-     "zoom": 9.4,
+     "zoom": 9.2,
      "pitch": 50,
-     "bearing": -4
+     "bearing": 60
     },
     {
      "center": [
@@ -316,14 +617,22 @@
    },
    "caption": "Each hexagon of the H3 grid holds seven smaller ones. The maps that follow are at resolution 9, about a tenth of a square kilometre.",
    "caption_in": 2.5,
-   "caption_out": 15.5
+   "caption_out": 15.5,
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   }
   },
   {
    "id": "grid-out",
    "seconds": 10,
    "clock": [
-    339,
-    343
+    344,
+    348
    ],
    "camera": [
     {
@@ -403,14 +712,22 @@
     ]
    },
    "caption": "Fire perimeters, vegetation, land ownership and migration routes all sit on the same grid, so they can be overlaid and summed in one query.",
-   "caption_in": 2
+   "caption_in": 2,
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   }
   },
   {
    "id": "habitat-burned",
    "seconds": 15,
    "clock": [
-    343,
-    350
+    348,
+    354
    ],
    "camera": [
     {
@@ -472,14 +789,22 @@
    },
    "caption": "Vegetation inside the 2018 fires, from LANDFIRE's 2016 map of about 850 types.",
    "caption_in": 0.8,
-   "caption_out": 14
+   "caption_out": 14,
+   "filter": {
+    "species": [
+     "M"
+    ],
+    "herds": [
+     "reddesert"
+    ]
+   }
   },
   {
    "id": "habitat-crossfade",
    "seconds": 1.5,
    "clock": [
-    350,
-    351
+    354,
+    355
    ],
    "camera": [
     {
@@ -511,8 +836,8 @@
    "id": "elk-land",
    "seconds": 17,
    "clock": [
-    351,
-    360
+    355,
+    361
    ],
    "camera": [
     {
@@ -574,7 +899,7 @@
    "id": "credits",
    "seconds": 7,
    "clock": [
-    360,
+    361,
     364
    ],
    "camera": [
@@ -611,7 +936,7 @@
      3
     ]
    },
-   "caption": "Data from USGS, MTBS, ICS-209-PLUS, LANDFIRE and PAD-US, joined on H3 in GLEN. Daily satellite imagery from NASA GIBS.",
+   "caption": "Data from USGS, MTBS, ICS-209-PLUS, LANDFIRE and PAD-US, joined on H3 in GLEN. MODIS vegetation index from NASA GIBS.",
    "caption_in": 1.2
   }
  ]
