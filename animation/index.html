@@ -798,10 +798,10 @@ function addLayers() {
   map.addSource('pinch', { type: 'geojson', data: fc() });
   map.addLayer({ id: 'pinch-fill', type: 'fill', source: 'pinch', paint: {
     'fill-color': '#ff3d7f',
-    'fill-opacity': ['interpolate', ['linear'], ['get', 'heat'], 0, 0.12, 1, 0.55] } });
+    'fill-opacity': ['interpolate', ['linear'], ['get', 'heat'], 0, 0.3, 1, 0.7] } });
   map.addLayer({ id: 'pinch-line', type: 'line', source: 'pinch', paint: {
-    'line-color': '#ff8fb3', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.8, 11, 2],
-    'line-opacity': ['interpolate', ['linear'], ['get', 'heat'], 0, 0.5, 1, 1] } });
+    'line-color': '#ffd1e0', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.2, 11, 3],
+    'line-opacity': ['interpolate', ['linear'], ['get', 'heat'], 0, 0.8, 1, 1] } });
 
   for (const [k, s] of Object.entries(SPECIES)) {
     map.addSource(`trail-${k}`, { type: 'geojson', data: fc(), lineMetrics: true });
@@ -835,6 +835,9 @@ function addLayers() {
     'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.4, 10, 2.6],
     'circle-color': '#fff8e6', 'circle-opacity': ['get', 'a'],
     'circle-pitch-alignment': 'map' } });
+  // The pinch points lie on the busiest routes, so they are drawn above the trails.
+  map.moveLayer('pinch-fill', 'heads-glow');
+  map.moveLayer('pinch-line', 'heads-glow');
 }
 
 // ── Clock ─────────────────────────────────────────────────────────────────────
