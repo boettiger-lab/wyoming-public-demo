@@ -1,0 +1,857 @@
+evt,name,color
+7008,North Pacific Oak Woodland,#CBFFAB
+7009,Northwestern Great Plains Aspen Forest and Parkland,#C0FF8A
+7010,Northern Rocky Mountain Western Larch Savanna,#B4FF94
+7011,Rocky Mountain Aspen Forest and Woodland,#C0FF8A
+7012,Rocky Mountain Bigtooth Maple Ravine Woodland,#ABFF8A
+7013,Western Great Plains Dry Bur Oak Forest and Woodland,#06357A
+7014,Central and Southern California Mixed Evergreen Woodland,#91FF73
+7015,California Coastal Redwood Forest,#87FF69
+7016,Colorado Plateau Pinyon-Juniper Woodland,#79FF5E
+7017,Columbia Plateau Western Juniper Woodland and Savanna,#6CFF52
+7018,East Cascades Mesic Montane Mixed-Conifer Forest and Woodland,#60FF47
+7019,Great Basin Pinyon-Juniper Woodland,#4EFF3B
+7020,Inter-Mountain Basins Subalpine Limber-Bristlecone Pine Woodland,#3FFF2E
+7021,Klamath-Siskiyou Lower Montane Serpentine Mixed Conifer Woodland,#2AFF1F
+7022,Klamath-Siskiyou Upper Montane Serpentine Mixed Conifer Woodland,#E0FCC0
+7023,Madrean Encinal,#00ED00
+7024,Madrean Lower Montane Pine-Oak Forest and Woodland,#00ED00
+7025,Madrean Pinyon-Juniper Woodland,#79FF5E
+7026,Madrean Upper Montane Conifer-Oak Forest and Woodland,#00ED00
+7027,Mediterranean California Dry-Mesic Mixed Conifer Forest and Woodland,#00DE00
+7028,Mediterranean California Mesic Mixed Conifer Forest and Woodland,#00CC00
+7029,Mediterranean California Mixed Oak Woodland,#00BD00
+7030,Mediterranean California Lower Montane Conifer Forest and Woodland,#00BD00
+7031,California Montane Jeffrey Pine-(Ponderosa Pine) Woodland,#00AD00
+7032,Mediterranean California Red Fir Forest,#009E00
+7033,Mediterranean California Subalpine Woodland,#009100
+7034,Mediterranean California Mesic Serpentine Woodland,#E0FCC0
+7035,North Pacific Dry Douglas-fir-(Madrone) Forest and Woodland,#008200
+7036,North Pacific Seasonal Sitka Spruce Forest,#007500
+7037,North Pacific Maritime Dry-Mesic Douglas-fir-Western Hemlock Forest,#006900
+7038,North Pacific Maritime Mesic Subalpine Parkland,#005C00
+7039,North Pacific Maritime Mesic-Wet Douglas-fir-Western Hemlock Forest,#006900
+7041,North Pacific Mountain Hemlock Forest,#005C00
+7042,North Pacific Mesic Western Hemlock-Silver Fir Forest,#004700
+7043,Mediterranean California Mixed Evergreen Forest,#003D00
+7044,Northern California Mesic Subalpine Woodland,#005C00
+7045,Northern Rocky Mountain Dry-Mesic Montane Mixed Conifer Forest,#003300
+7046,Northern Rocky Mountain Subalpine Woodland and Parkland,#BFFFE9
+7047,Northern Rocky Mountain Mesic Montane Mixed Conifer Forest,#60FF47
+7048,Northwestern Great Plains Highland White Spruce Woodland,#B6FAE3
+7049,Rocky Mountain Foothill Limber Pine-Juniper Woodland,#AEF5E0
+7050,Rocky Mountain Lodgepole Pine Forest,#A3F0DB
+7051,Southern Rocky Mountain Dry-Mesic Montane Mixed Conifer Forest and Woodland,#003300
+7052,Southern Rocky Mountain Mesic Montane Mixed Conifer Forest and Woodland,#00CC00
+7053,Northern Rocky Mountain Ponderosa Pine Woodland and Savanna,#D6FFB5
+7054,Southern Rocky Mountain Ponderosa Pine Woodland,#D6FFB5
+7055,Rocky Mountain Subalpine Dry-Mesic Spruce-Fir Forest and Woodland,#ECFCCC
+7056,Rocky Mountain Subalpine Mesic-Wet Spruce-Fir Forest and Woodland,#ECFCCC
+7057,Rocky Mountain Subalpine-Montane Limber-Bristlecone Pine Woodland,#3FFF2E
+7058,Sierra Nevada Subalpine Lodgepole Pine Forest and Woodland,#A3F0DB
+7059,Southern Rocky Mountain Pinyon-Juniper Woodland,#79FF5E
+7060,East Cascades Ponderosa Pine Forest and Woodland,#D6FFB5
+7061,Inter-Mountain Basins Aspen-Mixed Conifer Forest and Woodland,#C0FF8A
+7062,Inter-Mountain Basins Curl-leaf Mountain Mahogany Woodland,#9BEBD8
+7063,North Pacific Broadleaf Landslide Forest,#92E8D7
+7064,Colorado Plateau Mixed Low Sagebrush Shrubland,#CCB687
+7065,Columbia Plateau Scabland Shrubland,#C7B081
+7066,Inter-Mountain Basins Mat Saltbush Shrubland,#C2AA7E
+7067,Mediterranean California Alpine Fell-Field,#FFD377
+7068,North Pacific Dry and Mesic Alpine Dwarf-Shrubland,#B59C72
+7069,North Pacific Dry and Mesic Alpine Fell-field or Meadow,#B59C72
+7070,Rocky Mountain Alpine Dwarf-Shrubland,#AB916A
+7071,Sierra Nevada Alpine Dwarf-Shrubland,#FFD377
+7072,Wyoming Basins Dwarf Sagebrush Shrubland and Steppe,#CCB687
+7073,Baja Semi-Desert Coastal Succulent Scrub,#A68B6B
+7074,Chihuahuan Creosotebush Desert Scrub,#A18660
+7075,Chihuahuan Mixed Salt Desert Scrub,#9C805C
+7076,Chihuahuan Stabilized Coppice Dune and Sand Flat Scrub,#967B59
+7077,Chihuahuan Succulent Desert Scrub,#917554
+7078,Colorado Plateau Blackbrush-Mormon-tea Shrubland,#8C7050
+7079,Great Basin Xeric Mixed Sagebrush Shrubland,#876A4C
+7080,Inter-Mountain Basins Big Sagebrush Shrubland,#826548
+7081,Inter-Mountain Basins Mixed Salt Desert Scrub,#9C805C
+7082,Mojave Mid-Elevation Mixed Desert Scrub,#8C7050
+7083,North Pacific Avalanche Chute Shrubland,#806145
+7084,North Pacific Montane Shrubland,#806145
+7085,Northwestern Great Plains Shrubland,#7A5D41
+7086,Rocky Mountain Lower Montane-Foothill Shrubland,#75573D
+7087,Sonora-Mojave Creosotebush-White Bursage Desert Scrub,#A18660
+7088,Sonora-Mojave Mixed Salt Desert Scrub,#9C805C
+7090,Sonoran Granite Outcrop Desert Scrub,#A18660
+7091,Sonoran Mid-Elevation Desert Scrub,#A18660
+7092,Southern California Coastal Scrub,#A68B6B
+7093,Southern Colorado Plateau Sand Shrubland,#705239
+7094,Western Great Plains Sandhill Steppe,#705239
+7096,California Maritime Chaparral,#6B4D36
+7097,California Mesic Chaparral,#3B1E13
+7098,California Montane Woodland and Chaparral,#422518
+7099,California Xeric Serpentine Chaparral,#422518
+7100,Chihuahuan Mixed Desert and Thornscrub,#4A2C1D
+7101,Madrean Oriental Chaparral,#917554
+7102,Colorado Plateau Pinyon-Juniper Shrubland,#79FF5E
+7103,Great Basin Semi-Desert Chaparral,#593B28
+7104,Mogollon Chaparral,#593B28
+7105,Northern and Central California Dry-Mesic Chaparral,#63452F
+7106,Northern Rocky Mountain Montane-Foothill Deciduous Shrubland,#75573D
+7107,Rocky Mountain Gambel Oak-Mixed Montane Shrubland,#F5AF36
+7108,Sonora-Mojave Semi-Desert Chaparral,#593B28
+7109,Sonoran Paloverde-Mixed Cacti Desert Scrub,#F2A830
+7110,Southern California Dry-Mesic Chaparral,#63452F
+7111,Western Great Plains Mesquite Shrubland,#967B59
+7112,California Central Valley Mixed Oak Savanna,#8AE3D4
+7113,California Coastal Live Oak Woodland and Savanna,#83DE6E
+7114,California Lower Montane Foothill Pine Woodland and Savanna,#79D9CF
+7115,Inter-Mountain Basins Juniper Savanna,#4EFF3B
+7116,Madrean Juniper Savanna,#917554
+7117,Southern Rocky Mountain Ponderosa Pine Savanna,#D6FFB5
+7118,Southern California Oak Woodland and Savanna,#83DE6E
+7119,Southern Rocky Mountain Juniper Woodland and Savanna,#79FF5E
+7120,Willamette Valley Upland Prairie,#CBFFAB
+7121,Apacherian-Chihuahuan Semi-Desert Shrub-Steppe,#FFCC33
+7122,Chihuahuan Gypsophilous Grassland and Steppe,#FFCC33
+7123,Columbia Plateau Steppe and Grassland,#C7B081
+7124,Columbia Plateau Low Sagebrush Steppe,#876A4C
+7125,Inter-Mountain Basins Big Sagebrush Steppe,#E69729
+7126,Inter-Mountain Basins Montane Sagebrush Steppe,#DB8C25
+7127,Inter-Mountain Basins Semi-Desert Shrub-Steppe,#826548
+7128,Northern California Coastal Scrub,#C9741E
+7129,California Central Valley and Southern Coastal Grassland,#FFEB99
+7130,California Mesic Serpentine Grassland,#FFEB99
+7131,California Northern Coastal Grassland,#FFF894
+7132,Central Mixedgrass Prairie Grassland,#FFF18C
+7133,Chihuahuan Sandy Plains Semi-Desert Grassland,#FFE987
+7134,Columbia Basin Foothill and Canyon Dry Grassland,#FFE282
+7135,Inter-Mountain Basins Semi-Desert Grassland,#FFC87D
+7136,Mediterranean California Alpine Dry Tundra,#FFD377
+7137,Mediterranean California Subalpine Meadow,#FFCD70
+7138,North Pacific Montane Grassland,#FFC66B
+7139,Northern Rocky Mountain Lower Montane-Foothill-Valley Grassland,#FFBF66
+7140,Northern Rocky Mountain Subalpine-Upper Montane Grassland,#FFB861
+7141,Northwestern Great Plains Mixedgrass Prairie,#FFB05C
+7142,Columbia Basin Palouse Prairie,#FFC66B
+7143,Rocky Mountain Alpine Fell-Field,#AB916A
+7144,Rocky Mountain Alpine Turf,#AB916A
+7145,Rocky Mountain Subalpine-Montane Mesic Meadow,#FFA352
+7146,Southern Rocky Mountain Montane-Subalpine Grassland,#AB916A
+7147,Western Great Plains Foothill and Piedmont Grassland,#FF9D4D
+7148,Western Great Plains Sand Prairie,#FF9447
+7149,Western Great Plains Shortgrass Prairie,#FF8E42
+7150,Western Great Plains Tallgrass Prairie,#FF8940
+7151,California Central Valley Riparian Woodland,#51B48D
+7152,California Central Valley Riparian Shrubland,#51B48D
+7153,Inter-Mountain Basins Greasewood Flat,#C2AA7E
+7156,North Pacific Lowland Riparian Forest,#43A2B5
+7157,North Pacific Lowland Riparian Shrubland,#43A2B5
+7158,North Pacific Montane Riparian Woodland,#43A2B5
+7159,North Pacific Montane Riparian Shrubland,#43A2B5
+7161,Northern Rocky Mountain Conifer Swamp,#042D75
+7165,Northern Rocky Mountain Foothill Conifer Wooded Steppe,#3792AD
+7166,Middle Rocky Mountain Montane Douglas-fir Forest and Woodland,#003300
+7167,Rocky Mountain Poor-Site Lodgepole Pine Forest,#A3F0DB
+7168,Northern Rocky Mountain Avalanche Chute Shrubland,#806145
+7169,Northern Rocky Mountain Subalpine Deciduous Shrubland,#806145
+7170,Klamath-Siskiyou Xeromorphic Serpentine Savanna,#E0FCC0
+7171,North Pacific Alpine and Subalpine Dry Grassland,#FF7230
+7172,Sierran-Intermontane Desert Western White Pine-White Fir Woodland,#00CC00
+7173,North Pacific Wooded Volcanic Flowage,#A3F0DB
+7174,North Pacific Dry-Mesic Silver Fir-Western Hemlock-Douglas-fir Forest,#004700
+7177,California Coastal Closed-Cone Conifer Forest and Woodland,#E0FCC0
+7178,North Pacific Hypermaritime Western Red-cedar-Western Hemlock Forest,#042D75
+7179,Northwestern Great Plains-Black Hills Ponderosa Pine Woodland and Savanna,#D6FFB5
+7191,Recently Logged-Herb and Grass Cover,#FF4419
+7192,Recently Logged-Shrub Cover,#FF4419
+7193,Recently Logged-Tree Cover,#FF4419
+7195,Recently Burned-Herb and Grass Cover,#FF3B14
+7196,Recently Burned-Shrub Cover,#FF3B14
+7197,Recently Burned-Tree Cover,#FF3B14
+7198,Recently Disturbed Other-Herb and Grass Cover,#FF4419
+7199,Recently Disturbed Other-Shrub Cover,#FF4419
+7200,Recently Disturbed Other-Tree Cover,#FF4419
+7207,Central Mixedgrass Prairie Shrubland,#FFF18C
+7234,Mediterranean California Mesic Serpentine Chaparral,#E0FCC0
+7238,Laurentian-Acadian Northern Oak Forest,#AEF5E0
+7239,Laurentian-Acadian Northern Pine-(Oak) Forest,#AEF5E0
+7240,Laurentian-Acadian Hardwood Forest,#005C00
+7241,Laurentian-Acadian Pine-Hemlock-Hardwood Forest,#005C00
+7242,Laurentian Oak Barrens,#AEF5E0
+7243,Laurentian Pine-Oak Barrens,#AEF5E0
+7247,Southern Appalachian Grass Bald,#523422
+7248,Northern Atlantic Coastal Plain Dune and Swale Grassland,#FF6229
+7249,Atlantic Coastal Plain Peatland Pocosin and Canebrake Shrubland,#5BC3C7
+7250,Inter-Mountain Basins Curl-leaf Mountain Mahogany Shrubland,#9BEBD8
+7256,Apacherian-Chihuahuan Semi-Desert Grassland,#FFCC33
+7260,Mediterranean California Lower Montane Black Oak Forest and Woodland,#00BD00
+7261,Mediterranean California Lower Montane Black Oak-Conifer Forest and Woodland,#00BD00
+7262,East Cascades Oak Forest and Woodland,#D6FFB5
+7263,East Cascades Oak-Ponderosa Pine Forest and Woodland,#D6FFB5
+7264,California Lower Montane Blue Oak Woodland and Savanna,#79D9CF
+7265,California Lower Montane Blue Oak-Foothill Pine Woodland and Savanna,#79D9CF
+7268,Eastern Great Plains Tallgrass Aspen Shrubland,#C0FF8A
+7270,Klamath-Siskiyou Xeromorphic Serpentine Chaparral,#E0FCC0
+7272,Eastern Boreal Floodplain Shrubland,#3289A8
+7286,Paleozoic Plateau Bluff and Talus Herbaceous,#55BBC2
+7288,Acadian-Appalachian Alpine Tundra Meadow,#523422
+7289,Acadian-Appalachian Subalpine Heath-Krummholz,#523422
+7290,North-Central Oak Barrens Herbaceous,#2C7FA3
+7291,Central Interior Highlands Calcareous Glade and Barrens Herbaceous,#FF9900
+7292,Open Water,#0000FF
+7295,Quarries-Strip Mines-Gravel Pits-Well and Wind Pads,#E6E8FA
+7296,Developed-Low Intensity,#FF7A8F
+7297,Developed-Medium Intensity,#FD2C4F
+7298,Developed-High Intensity,#AD001C
+7299,Developed-Roads,#010101
+7301,Laurentian-Acadian Sub-boreal Aspen-Birch Forest,#C0FF8A
+7302,Laurentian-Acadian Northern Hardwoods Forest,#ABFF8A
+7303,Northeastern Interior Dry-Mesic Oak Forest,#55BBC2
+7304,Ozark-Ouachita Dry-Mesic Oak Forest,#55BBC2
+7305,Southern Interior Low Plateau Dry-Mesic Oak Forest,#0D4585
+7306,East Gulf Coastal Plain Northern Loess Plain Oak-Hickory Upland,#55BBC2
+7307,East Gulf Coastal Plain Northern Dry Upland Hardwood Forest,#55BBC2
+7308,Crosstimbers Oak Forest and Woodland,#55BBC2
+7309,Southern Appalachian Northern Hardwood Forest,#D8D8BF
+7310,North-Central Interior Dry-Mesic Oak Forest and Woodland,#55BBC2
+7311,North-Central Interior Dry Oak Forest and Woodland,#55BBC2
+7312,Ouachita Montane Oak Forest,#55BBC2
+7313,North-Central Interior Beech-Maple Forest,#005C00
+7314,North-Central Interior Maple-Basswood Forest,#ABFF8A
+7315,Southern Appalachian Oak Forest,#0D4585
+7316,Southern Piedmont Mesic Forest,#55BBC2
+7317,Allegheny-Cumberland Dry Oak Forest and Woodland,#0D4585
+7318,Southern and Central Appalachian Cove Forest,#124C87
+7320,Central and Southern Appalachian Montane Oak Forest,#55BBC2
+7321,South-Central Interior Mesophytic Forest,#002673
+7322,Crowley's Ridge Mesic Loess Slope Forest,#55BBC2
+7323,West Gulf Coastal Plain Mesic Hardwood Forest,#91FF73
+7324,Northern Atlantic Coastal Plain Hardwood Forest,#55BBC2
+7325,East Gulf Coastal Plain Northern Mesic Hardwood Slope Forest,#9FFF80
+7326,South-Central Interior / Upper Coastal Plain Flatwoods,#55BBC2
+7327,East Gulf Coastal Plain Northern Loess Bluff Forest,#55BBC2
+7328,Southern Coastal Plain Limestone Forest,#64CCCE
+7329,East Gulf Coastal Plain Southern Loess Bluff Forest,#64CCCE
+7330,Southern Coastal Plain Dry Upland Hardwood Forest,#91FF73
+7331,Eastern Great Plains Tallgrass Aspen Forest and Woodland,#C0FF8A
+7333,South Florida Hardwood Hammock,#3C717E
+7334,Ozark-Ouachita Mesic Hardwood Forest,#55BBC2
+7335,Southern Atlantic Coastal Plain Dry and Dry-Mesic Oak Forest,#91FF73
+7336,Southwest Florida Maritime Hammock,#3C717E
+7337,Southeast Florida Maritime Hammock,#3C717E
+7338,Central and South Texas Coastal Fringe Forest and Woodland,#91FF73
+7339,West Gulf Coastal Plain Chenier and Upper Texas Coastal Fringe Forest and Woodland,#91FF73
+7340,Appalachian Shale Barrens,#523422
+7342,Piedmont Hardpan Woodland and Forest,#55BBC2
+7343,Southern Atlantic Coastal Plain Mesic Hardwood Forest,#91FF73
+7346,Atlantic Coastal Plain Fall-line Sandhills Longleaf Pine Woodland,#74D6CC
+7347,Atlantic Coastal Plain Upland Longleaf Pine Woodland,#74D6CC
+7348,West Gulf Coastal Plain Upland Longleaf Pine Forest and Woodland,#74D6CC
+7349,East Gulf Coastal Plain Interior Upland Longleaf Pine Woodland,#74D6CC
+7350,Central and Southern Appalachian Spruce-Fir Forest,#9FFF80
+7351,Southeastern Interior Longleaf Pine Woodland,#74D6CC
+7352,Southern Appalachian Montane Pine Forest and Woodland,#0D4585
+7353,Southern Appalachian Low-Elevation Pine Forest,#0A3D80
+7354,Northeastern Interior Pine Barrens,#74D6CC
+7355,Northern Atlantic Coastal Plain Pitch Pine Barrens,#74D6CC
+7356,Florida Longleaf Pine Sandhill,#74D6CC
+7357,Southern Coastal Plain Mesic Slope Forest,#91FF73
+7358,Bastrop Lost Pines Forest and Woodland,#55BBC2
+7360,South Florida Pine Rockland,#0D4585
+7361,Central Atlantic Coastal Plain Maritime Forest,#6BD1CE
+7362,Laurentian-Acadian Northern Pine Forest,#AEF5E0
+7363,Central Interior Highlands Dry Acidic Glade and Barrens,#FF9900
+7364,Ozark-Ouachita Dry Oak Woodland,#55BBC2
+7366,Laurentian-Acadian Pine-Hemlock Forest,#005C00
+7367,Ozark-Ouachita Shortleaf Pine Forest and Woodland,#74D6BE
+7368,Southern Piedmont Dry Pine Forest,#9FFF80
+7369,Central Appalachian Dry Pine Forest,#0D4585
+7370,Appalachian Hemlock Forest,#002673
+7371,West Gulf Coastal Plain Pine Forest,#91FF73
+7372,East Gulf Coastal Plain Interior Shortleaf Pine Forest,#74D6BE
+7373,Acadian Low-Elevation Spruce-Fir Forest,#BA360E
+7374,Acadian-Appalachian Montane Spruce-Fir Forest,#BA360E
+7375,Eastern Serpentine Woodland,#002673
+7376,Southern Ridge and Valley / Cumberland Dry Calcareous Forest,#55BBC2
+7377,Central Appalachian Pine Rocky Woodland,#0D4585
+7378,West Gulf Coastal Plain Sandhill Shortleaf Pine Forest and Woodland,#74D6BE
+7379,Northern Atlantic Coastal Plain Maritime Forest,#91FF73
+7380,East Gulf Coastal Plain Maritime Forest,#6BD1CE
+7381,Lower Mississippi River Dune Woodland and Forest,#55BBC2
+7382,Southern Atlantic Coastal Plain Maritime Forest,#6BD1CE
+7383,Edwards Plateau Limestone Savanna and Woodland,#226D99
+7384,Mississippi Delta Maritime Forest,#91FF73
+7385,Great Plains Wooded Draw and Ravine Woodland,#806145
+7386,Acadian-Appalachian Alpine Tundra Shrubland,#523422
+7387,Florida Peninsula Inland Scrub Shrubland,#91FF73
+7389,Acadian-Appalachian Subalpine Woodland,#523422
+7390,Tamaulipan Mixed Deciduous Thornscrub,#523422
+7391,Tamaulipan Mesquite Upland Woodland,#523422
+7392,Tamaulipan Calcareous Thornscrub,#523422
+7393,Edwards Plateau Limestone Shrubland,#226D99
+7394,North-Central Interior Oak Savanna,#06357A
+7395,North-Central Oak Barrens Woodland,#2C7FA3
+7396,Great Plains Wooded Draw and Ravine Shrubland,#806145
+7397,Nashville Basin Limestone Glade and Woodland,#523422
+7398,Cumberland Sandstone Glade and Barrens,#523422
+7399,Northern Atlantic Coastal Plain Grassland,#F0A52E
+7400,Central Appalachian Alkaline Glade and Woodland,#523422
+7401,Central Interior Highlands Calcareous Glade and Barrens Woodland,#FF9900
+7403,West Gulf Coastal Plain Catahoula Barrens,#74D6CC
+7405,West Gulf Coastal Plain Nepheline Syenite Glade,#FF9900
+7406,Southern Piedmont Dry Oak Forest,#9FFF80
+7407,Laurentian Pine Barrens,#AEF5E0
+7408,Alabama Ketona Glade and Woodland,#523422
+7409,Great Lakes Alvar,#D8D8BF
+7410,Llano Uplift Acidic Forest and Woodland,#226D99
+7411,Great Lakes Wet-Mesic Lakeplain Prairie,#FF5C26
+7412,North-Central Interior Sand and Gravel Tallgrass Prairie,#FF8940
+7413,Bluegrass Savanna and Woodland Prairie,#523422
+7414,Southern Appalachian Shrub Bald,#523422
+7415,Arkansas Valley Prairie,#FF9900
+7416,Western Highland Rim Prairie and Barrens,#523422
+7417,Eastern Highland Rim Prairie and Barrens,#523422
+7418,Pennyroyal Karst Plain Prairie and Barrens,#523422
+7419,Southern Ridge and Valley Patch Prairie,#523422
+7420,Northern Tallgrass Prairie,#FF8940
+7421,Central Tallgrass Prairie,#FF8940
+7422,Texas Blackland Tallgrass Prairie,#FF9447
+7423,Southeastern Great Plains Tallgrass Prairie,#FF8940
+7424,East-Central Texas Plains Xeric Sandyland,#FF9900
+7425,Florida Dry Prairie Grassland,#74D6CC
+7426,Southern Atlantic Coastal Plain Dune and Maritime Grassland,#FF9900
+7428,West Gulf Coastal Plain Northern Calcareous Prairie,#FF9447
+7429,West Gulf Coastal Plain Southern Calcareous Prairie,#FF9447
+7430,Southern Coastal Plain Blackland Prairie,#002673
+7431,Southwest Florida Dune and Coastal Grassland,#FF9900
+7434,Texas-Louisiana Coastal Prairie,#FF8940
+7435,East Gulf Coastal Plain Dune and Coastal Grassland,#FF9900
+7436,Northern Atlantic Coastal Plain Dune and Swale Shrubland,#FF6229
+7437,Texas Coast Dune and Coastal Grassland,#FF9900
+7438,Tamaulipan Savanna Grassland,#523422
+7439,Tamaulipan Lomas,#FFAB57
+7441,Bluegrass Savanna and Woodland,#523422
+7442,Arkansas Valley Prairie and Woodland,#FF9900
+7444,Eastern Boreal Floodplain Woodland,#3289A8
+7445,South Florida Dwarf Cypress Savanna,#5BC3C7
+7446,South Florida Pine Flatwoods,#74D6CC
+7447,South Florida Cypress Dome,#5BC3C7
+7448,Southern Piedmont Dry Oak-(Pine) Forest,#9FFF80
+7449,Central Atlantic Coastal Plain Wet Longleaf Pine Savanna and Flatwoods,#74D6CC
+7450,Southern Atlantic Coastal Plain Wet Pine Savanna and Flatwoods,#74D6CC
+7451,West Gulf Coastal Plain Wet Longleaf Pine Savanna and Flatwoods,#74D6CC
+7452,Atlantic Coastal Plain Peatland Pocosin and Canebrake Woodland,#5BC3C7
+7453,Central Florida Pine Flatwoods,#74D6CC
+7454,East Gulf Coastal Plain Near-Coast Pine Flatwoods,#74D6CC
+7455,East Gulf Coastal Plain Southern Loblolly Flatwoods,#64CCCE
+7456,Northern Atlantic Coastal Plain Pitch Pine Lowland,#74D6CC
+7457,South-Central Interior / Upper Coastal Plain Wet Flatwoods,#91FF73
+7458,West Gulf Coastal Plain Pine Flatwoods,#91FF73
+7459,Atlantic Coastal Plain Clay-Based Carolina Bay Wetland,#5BC3C7
+7460,Southern Coastal Plain Nonriverine Cypress Dome,#5BC3C7
+7461,Southern Coastal Plain Seepage Swamp and Baygall Woodland,#D8D8BF
+7462,West Gulf Coastal Plain Seepage Swamp and Baygall,#D8D8BF
+7463,Central Appalachian Dry Oak Forest,#0D4585
+7464,Acadian Sub-Boreal Spruce Barrens,#BAA377
+7465,Acadian Sub-Boreal Spruce Flat,#BA360E
+7466,Great Lakes Wooded Dune and Swale,#AEF5E0
+7467,Tamaulipan Floodplain Woodland,#06357A
+7468,Atlantic Coastal Plain Streamhead Seepage Swamp-Pocosin-Baygall Woodland,#D8D8BF
+7469,Atlantic Coastal Plain Streamhead Seepage Swamp-Pocosin-Baygall Shrubland,#D8D8BF
+7471,Southwest Florida Coastal Strand Shrubland,#3C717E
+7472,Southeast Florida Coastal Strand Shrubland,#3C717E
+7474,Tamaulipan Floodplain Shrubland,#06357A
+7475,Tamaulipan Floodplain Herbaceous ,#06357A
+7476,Tamaulipan Riparian Woodland,#06357A
+7481,Laurentian-Acadian Alkaline Conifer-Hardwood Swamp,#3289A8
+7482,Great Plains Prairie Pothole,#5BC3C7
+7483,South Florida Everglades Sawgrass Marsh,#FF9900
+7484,South Florida Wet Marl Prairie,#FF9900
+7485,East Gulf Coastal Plain Wet Prairie,#FF9900
+7486,Texas Saline Coastal Prairie,#FF9900
+7487,Texas-Louisiana Coastal Prairie Pondshore,#FF8940
+7488,Eastern Great Plains Wet Meadow-Prairie-Marsh,#5BC3C7
+7489,Floridian Highlands Freshwater Marsh,#FF9900
+7500,South Texas Salt and Brackish Tidal Flat,#646464
+7501,Southern Atlantic Coastal Plain Nonriverine Swamp and Wet Hardwood Forest,#D8D8BF
+7502,Central Appalachian Dry Oak-Pine Forest,#0D4585
+7503,Chihuahuan Loamy Plains Desert Grassland,#FFCC33
+7504,Chihuahuan-Sonoran Desert Bottomland and Swale Grassland,#FFCC33
+7505,Ouachita Novaculite Glade and Woodland,#55BBC2
+7506,West Gulf Coastal Plain Nonriverine Wet Hardwood Flatwoods,#91FF73
+7507,Ozark-Ouachita Shortleaf Pine-Bluestem Woodland,#74D6BE
+7509,Mississippi River Alluvial Plain Dry-Mesic Loess Slope Forest,#55BBC2
+7510,Crowley's Ridge Sand Forest,#74D6BE
+7511,Appalachian Northern Hardwood Forest,#002673
+7512,Appalachian (Hemlock)-Northern Hardwood Forest,#002673
+7513,Lower Mississippi River Flatwoods,#91FF73
+7514,Central Florida Herbaceous Pondshore,#FF9900
+7515,Southern Coastal Plain Herbaceous Seep and Bog,#FF9900
+7516,Atlantic Coastal Plain Sandhill Seep,#FF9900
+7517,Paleozoic Plateau Bluff and Talus Woodland,#55BBC2
+7518,North-Central Interior Wet Flatwoods,#91FF73
+7519,East-Central Texas Plains Post Oak Savanna and Woodland,#55BBC2
+7522,Northern Atlantic Coastal Plain Heathland,#F0A52E
+7523,Edwards Plateau Dry-Mesic Slope Forest and Woodland,#226D99
+7524,Edwards Plateau Mesic Canyon,#226D99
+7525,Edwards Plateau Riparian Forest and Woodland,#06357A
+7527,East Gulf Coastal Plain Interior Oak Forest,#74D6BE
+7545,East Gulf Coastal Plain Near-Coast Pine Wet Flatwoods,#74D6CC
+7546,East Gulf Coastal Plain Interior Shortleaf Pine-Oak Forest,#74D6BE
+7547,Central Florida Pine Wet Flatwoods,#74D6CC
+7548,South Florida Pine Wet Flatwoods,#74D6CC
+7554,Acadian Low-Elevation Hardwood Forest,#BA360E
+7555,Acadian Low-Elevation Spruce-Fir-Hardwood Forest,#BA360E
+7556,Central Appalachian Oak Rocky Woodland,#0D4585
+7557,Central Appalachian Pine-Oak Rocky Woodland,#0D4585
+7560,Tamaulipan Mesquite Upland Scrub,#523422
+7561,Llano Uplift Acidic Herbaceous Glade,#226D99
+7562,Tamaulipan Riparian Shrubland,#06357A
+7563,Edwards Plateau Riparian Shrubland,#06357A
+7564,Edwards Plateau Riparian Herbaceous,#06357A
+7565,Florida Peninsula Inland Scrub Woodland,#91FF73
+7566,Florida Dry Prairie Shrubland,#74D6CC
+7567,Southern Coastal Plain Blackland Prairie Woodland,#002673
+7571,Southern Coastal Plain Seepage Swamp and Baygall Shrubland,#D8D8BF
+7573,Tamaulipan Riparian Herbaceous,#06357A
+7578,East Gulf Coastal Plain Wet Savanna,#FF9900
+7582,Ozark-Ouachita Oak Forest and Woodland,#74D6BE
+7583,Ozark-Ouachita Shortleaf Pine-Oak Forest and Woodland,#74D6BE
+7584,West Gulf Coastal Plain Hardwood Forest,#91FF73
+7585,West Gulf Coastal Plain Pine-Hardwood Forest,#91FF73
+7586,West Gulf Coastal Plain Sandhill Oak Forest and Woodland,#74D6BE
+7587,West Gulf Coastal Plain Sandhill Oak and Shortleaf Pine Forest and Woodland,#74D6BE
+7588,East Gulf Coastal Plain Southern Hardwood Flatwoods,#64CCCE
+7589,East Gulf Coastal Plain Southern Loblolly-Hardwood Flatwoods,#64CCCE
+7590,West Gulf Coastal Plain Hardwood Flatwoods,#91FF73
+7591,West Gulf Coastal Plain Pine-Hardwood Flatwoods,#91FF73
+7662,Temperate Pacific Freshwater Emergent Marsh,#FF9900
+7663,North Pacific Shrub Swamp,#A64C11
+7668,Temperate Pacific Tidal Salt and Brackish Marsh,#FF990A
+7733,North Pacific Montane Massive Bedrock-Cliff and Talus,#646464
+7734,North Pacific Alpine and Subalpine Bedrock and Scree,#646464
+7735,North American Glacier and Ice Field,#9FA1F0
+7861,Caribbean Coastal Mangrove,#5BC3C7
+7867,Caribbean Estuary Mangrove,#5BC3C7
+7900,Western Cool Temperate Urban Deciduous Forest,#704489
+7901,Western Cool Temperate Urban Evergreen Forest,#AA66CD
+7902,Western Cool Temperate Urban Mixed Forest,#C29ED7
+7903,Western Cool Temperate Urban Herbaceous,#CA7AF5
+7904,Western Cool Temperate Urban Shrubland,#CFABD7
+7905,Eastern Cool Temperate Urban Deciduous Forest,#704489
+7906,Eastern Cool Temperate Urban Evergreen Forest,#AA66CD
+7907,Eastern Cool Temperate Urban Mixed Forest,#C29ED7
+7908,Eastern Cool Temperate Urban Herbaceous,#CA7AF5
+7909,Eastern Cool Temperate Urban Shrubland,#CFABD7
+7910,Western Warm Temperate Urban Deciduous Forest,#704489
+7911,Western Warm Temperate Urban Evergreen Forest,#AA66CD
+7912,Western Warm Temperate Urban Mixed Forest,#C29ED7
+7913,Western Warm Temperate Urban Herbaceous,#CA7AF5
+7914,Western Warm Temperate Urban Shrubland,#CFABD7
+7915,Eastern Warm Temperate Urban Deciduous Forest,#704489
+7916,Eastern Warm Temperate Urban Evergreen Forest,#AA66CD
+7917,Eastern Warm Temperate Urban Mixed Forest,#C29ED7
+7918,Eastern Warm Temperate Urban Herbaceous,#CA7AF5
+7919,Eastern Warm Temperate Urban Shrubland,#CFABD7
+7920,Western Cool Temperate Developed Ruderal Deciduous Forest,#403DA8
+7921,Western Cool Temperate Developed Ruderal Evergreen Forest,#6677CD
+7922,Western Cool Temperate Developed Ruderal Mixed Forest,#444F89
+7923,Western Cool Temperate Developed Ruderal Shrubland,#9EAAD7
+7924,Western Cool Temperate Developed Ruderal Grassland,#7A8EF5
+7925,Western Warm Temperate Developed Ruderal Deciduous Forest,#403DA8
+7926,Western Warm Temperate Developed Ruderal Evergreen Forest,#6677CD
+7927,Western Warm Temperate Developed Ruderal Mixed Forest,#444F89
+7928,Western Warm Temperate Developed Ruderal Shrubland,#9EAAD7
+7929,Western Warm Temperate Developed Ruderal Grassland,#7A8EF5
+7930,Eastern Cool Temperate Developed Ruderal Deciduous Forest,#403DA8
+7931,Eastern Cool Temperate Developed Ruderal Evergreen Forest,#6677CD
+7932,Eastern Cool Temperate Developed Ruderal Mixed Forest,#444F89
+7933,Eastern Cool Temperate Developed Ruderal Shrubland,#9EAAD7
+7934,Eastern Cool Temperate Developed Ruderal Grassland,#7A8EF5
+7935,Eastern Warm Temperate Developed Ruderal Deciduous Forest,#403DA8
+7936,Eastern Warm Temperate Developed Ruderal Evergreen Forest,#6677CD
+7937,Eastern Warm Temperate Developed Ruderal Mixed Forest,#444F89
+7938,Eastern Warm Temperate Developed Ruderal Shrubland,#9EAAD7
+7939,Eastern Warm Temperate Developed Ruderal Grassland,#7A8EF5
+7940,Western Cool Temperate Developed Ruderal Deciduous Forested Wetland,#444F89
+7941,Western Cool Temperate Developed Ruderal Evergreen Forested Wetland,#444F89
+7942,Western Cool Temperate Developed Ruderal Mixed Forested Wetland,#444F89
+7943,Western Cool Temperate Developed Ruderal Shrub Wetland,#9EAAD7
+7944,Western Cool Temperate Developed Ruderal Herbaceous Wetland,#7A8EF5
+7945,Western Warm Temperate Developed Ruderal Deciduous Forested Wetland,#444F89
+7946,Western Warm Temperate Developed Ruderal Evergreen Forested Wetland,#444F89
+7947,Western Warm Temperate Developed Ruderal Mixed Forested Wetland,#444F89
+7948,Western Warm Temperate Developed Ruderal Shrub Wetland,#9EAAD7
+7949,Western Warm Temperate Developed Ruderal Herbaceous Wetland,#7A8EF5
+7950,Eastern Cool Temperate Developed Ruderal Deciduous Forested Wetland,#444F89
+7951,Eastern Cool Temperate Developed Ruderal Evergreen Forested Wetland,#444F89
+7952,Eastern Cool Temperate Developed Ruderal Mixed Forested Wetland,#444F89
+7953,Eastern Cool Temperate Developed Ruderal Shrub Wetland,#9EAAD7
+7954,Eastern Cool Temperate Developed Ruderal Herbaceous Wetland,#7A8EF5
+7955,Eastern Warm Temperate Developed Ruderal Deciduous Forested Wetland,#444F89
+7956,Eastern Warm Temperate Developed Ruderal Evergreen Forested Wetland,#444F89
+7957,Eastern Warm Temperate Developed Ruderal Mixed Forested Wetland,#444F89
+7958,Eastern Warm Temperate Developed Ruderal Shrub Wetland,#9EAAD7
+7959,Eastern Warm Temperate Developed Ruderal Herbaceous Wetland,#7A8EF5
+7960,Western Cool Temperate Orchard,#D21C5E
+7961,Western Cool Temperate Vineyard,#A80084
+7962,Western Cool Temperate Bush fruit and berries,#D21C77
+7963,Western Cool Temperate Row Crop - Close Grown Crop,#FFF58C
+7964,Western Cool Temperate Row Crop,#FAFF77
+7965,Western Cool Temperate Close Grown Crop,#FFED77
+7966,Western Cool Temperate Fallow/Idle Cropland,#FFFF77
+7967,Western Cool Temperate Pasture and Hayland,#E3D41C
+7968,Western Cool Temperate Wheat,#FAE3A3
+7970,Eastern Cool Temperate Orchard,#D21C5E
+7971,Eastern Cool Temperate Vineyard,#A80084
+7972,Eastern Cool Temperate Bush fruit and berries,#D21C77
+7973,Eastern Cool Temperate Row Crop - Close Grown Crop,#FFF58C
+7974,Eastern Cool Temperate Row Crop,#FAFF77
+7975,Eastern Cool Temperate Close Grown Crop,#FFED77
+7976,Eastern Cool Temperate Fallow/Idle Cropland,#FFFF77
+7977,Eastern Cool Temperate Pasture and Hayland,#E3D41C
+7978,Eastern Cool Temperate Wheat,#FAE3A3
+7979,Eastern Cool Temperate Aquaculture,#D2FFED
+7980,Western Warm Temperate Orchard,#D21C5E
+7981,Western Warm Temperate Vineyard,#A80084
+7982,Western Warm Temperate Bush fruit and berries,#D21C77
+7983,Western Warm Temperate Row Crop - Close Grown Crop,#FFF58C
+7984,Western Warm Temperate Row Crop,#FAFF77
+7985,Western Warm Temperate Close Grown Crop,#FFED77
+7986,Western Warm Temperate Fallow/Idle Cropland,#FFFF77
+7987,Western Warm Temperate Pasture and Hayland,#E3D41C
+7988,Western Warm Temperate Wheat,#FAE3A3
+7989,Western Warm Temperate Aquaculture,#D2FFED
+7990,Eastern Warm Temperate Orchard,#D21C5E
+7991,Eastern Warm Temperate Vineyard,#A80084
+7992,Eastern Warm Temperate Bush fruit and berries,#D21C77
+7993,Eastern Warm Temperate Row Crop - Close Grown Crop,#FFF58C
+7994,Eastern Warm Temperate Row Crop,#FAFF77
+7995,Eastern Warm Temperate Close Grown Crop,#FFED77
+7996,Eastern Warm Temperate Fallow/Idle Cropland,#FFFF77
+7997,Eastern Warm Temperate Pasture and Hayland,#E3D41C
+7998,Eastern Warm Temperate Wheat,#FAE3A3
+7999,Eastern Warm Temperate Aquaculture,#D2FFED
+9001,Colorado Plateau Mixed Bedrock Canyon and Tableland,#646464
+9002,Columbia Basin Foothill Riparian Woodland,#49ABBA
+9003,Great Basin Foothill and Lower Montane Riparian Woodland,#49ABBA
+9004,Inter-Mountain Basins Active and Stabilized Dune,#646464
+9005,Inter-Mountain Basins Alkaline Closed Depression,#FA6438
+9006,Inter-Mountain Basins Cliff and Canyon,#646464
+9008,Inter-Mountain Basins Playa,#646464
+9009,Inter-Mountain Basins Shale Badland,#646464
+9010,Inter-Mountain Basins Wash,#646464
+9011,North American Arid West Emergent Marsh,#FA6438
+9012,Northern Rocky Mountain Lower Montane Riparian Woodland,#49ABBA
+9014,Northwestern Great Plains Floodplain Forest and Woodland,#06357A
+9015,Northwestern Great Plains Riparian Forest ,#06357A
+9016,Rocky Mountain Alpine Bedrock and Scree,#646464
+9017,Rocky Mountain Alpine-Montane Wet Meadow,#B86018
+9018,Rocky Mountain Cliff Canyon and Massive Bedrock,#646464
+9019,Rocky Mountain Lower Montane-Foothill Riparian Woodland,#49ABBA
+9021,Rocky Mountain Subalpine-Montane Riparian Shrubland,#B86018
+9022,Rocky Mountain Subalpine-Montane Riparian Woodland,#B86018
+9023,Western Great Plains Badlands,#646464
+9024,Western Great Plains Cliff and Outcrop,#646464
+9025,Western Great Plains Closed Depression Wetland,#FF8940
+9026,Western Great Plains Floodplain Forest and Woodland,#06357A
+9027,Western Great Plains Open Freshwater Depression Wetland,#FF8940
+9028,Western Great Plains Riparian Woodland,#06357A
+9029,Western Great Plains Saline Depression Wetland,#FF8940
+9030,Columbia Plateau Silver Sagebrush Seasonally Flooded Shrub-Steppe,#B86018
+9032,Columbia Plateau Ash and Tuff Badland,#646464
+9033,Inter-Mountain Basins Volcanic Rock and Cinder Land,#646464
+9034,North American Warm Desert Riparian Woodland,#51B48D
+9035,North American Warm Desert Lower Montane Riparian Woodland,#51B48D
+9036,Acadian Coastal Salt Marsh,#FF5C26
+9037,Acadian Estuary Marsh,#FF5C26
+9038,Acadian Maritime Bog,#BAA377
+9039,Acadian-Appalachian Conifer Seepage Forest,#BA360E
+9040,Acadian-North Atlantic Rocky Coast,#646464
+9041,Atlantic Coastal Plain Blackwater Stream Floodplain Forest,#91FF73
+9042,Atlantic Coastal Plain Brownwater Stream Floodplain Forest,#91FF73
+9044,Atlantic Coastal Plain Embayed Region Tidal Freshwater Marsh,#FF9900
+9045,Atlantic Coastal Plain Embayed Region Tidal Salt and Brackish Marsh,#FF9900
+9047,Atlantic Coastal Plain Indian River Lagoon Tidal Marsh,#FF9900
+9048,Atlantic Coastal Plain Northern Bog,#852708
+9050,Atlantic Coastal Plain Small Blackwater River Floodplain Forest,#91FF73
+9051,Atlantic Coastal Plain Small Brownwater River Floodplain Forest,#91FF73
+9055,Boreal-Laurentian Bog,#BAA377
+9056,Boreal-Laurentian Conifer Acidic Swamp and Treed Poor Fen,#BAA377
+9057,Boreal-Laurentian-Acadian Acidic Basin Fen,#FF5C26
+9059,Central Appalachian River Floodplain Forest,#005C00
+9060,Central Appalachian Stream and Riparian Woodland,#005C00
+9061,Central Atlantic Coastal Plain Sandy Beach,#646464
+9062,Central California Coast Ranges Cliff and Canyon,#646464
+9063,Central Florida Wet Prairie and Herbaceous Seep,#FF9900
+9064,Central Interior Acidic Cliff and Talus,#646464
+9065,Central Interior Calcareous Cliff and Talus,#646464
+9066,Central Interior Highlands and Appalachian Sinkhole and Depression Pond,#005C00
+9068,Central Texas Coastal Prairie Riparian Forest,#91FF73
+9069,Central Texas Coastal Prairie River Floodplain Forest,#91FF73
+9071,Columbia Bottomlands Forest and Woodland,#91FF73
+9073,Cumberland Acidic Cliff and Rockhouse,#646464
+9075,Cumberland Seepage Forest,#005C00
+9077,East Gulf Coastal Plain Depression Pondshore,#FF9900
+9080,East Gulf Coastal Plain Freshwater Tidal Wooded Swamp,#D8D8BF
+9082,East Gulf Coastal Plain Large River Floodplain Forest,#91FF73
+9083,East Gulf Coastal Plain Northern Seepage Swamp,#D8D8BF
+9085,East Gulf Coastal Plain Small Stream and River Floodplain Forest,#91FF73
+9088,Laurentian-Acadian Sub-boreal Dry-Mesic Pine-Black Spruce Forest,#AEF5E0
+9089,Laurentian-Acadian Sub-boreal Mesic Balsam Fir-Spruce Forest,#B6FAE3
+9091,Edwards Plateau Cliff,#646464
+9092,Edwards Plateau Floodplain Terrace Forest and Woodland,#06357A
+9094,Florida Big Bend Fresh and Oligohaline Tidal Marsh,#FF9900
+9095,Florida Big Bend Salt and Brackish Tidal Marsh,#FF9900
+9097,Florida Panhandle Beach Vegetation,#646464
+9098,Florida River Floodplain Marsh,#FF9900
+9099,Great Lakes Acidic Rocky Shore and Cliff,#646464
+9100,Great Lakes Alkaline Rocky Shore and Cliff,#646464
+9101,Great Lakes Dune,#646464
+9102,Great Lakes Freshwater Estuary and Delta,#FF5C26
+9103,Gulf Coast Chenier Plain Beach,#646464
+9104,Gulf Coast Chenier Plain Fresh and Oligohaline Tidal Marsh,#FF9900
+9105,Gulf Coast Chenier Plain Salt and Brackish Tidal Marsh,#FF9900
+9106,High Allegheny Wetland,#005C00
+9110,Klamath-Siskiyou Cliff and Outcrop,#646464
+9111,Laurentian Acidic Rocky Outcrop Woodland,#AEF5E0
+9112,Laurentian Jack Pine-Red Pine Forest,#AEF5E0
+9113,Laurentian-Acadian Acidic Cliff and Talus,#646464
+9114,Laurentian-Acadian Alkaline Fen,#FF5C26
+9115,Laurentian-Acadian Calcareous Cliff and Talus,#646464
+9116,Laurentian-Acadian Calcareous Rocky Outcrop Woodland,#D8D8BF
+9117,Laurentian-Acadian Floodplain Forest,#3289A8
+9118,Laurentian-Acadian Freshwater Marsh,#FF5C26
+9119,Laurentian-Acadian Lakeshore Beach,#646464
+9120,Laurentian-Acadian Wet Meadow,#FF5C26
+9121,Llano Estacado Caprock Escarpment and Breaks Shrubland and Steppe,#917554
+9122,Louisiana Beach,#646464
+9125,Mediterranean California Alpine Bedrock and Scree,#646464
+9129,Mediterranean California Foothill and Lower Montane Riparian Woodland,#51B48D
+9130,Mediterranean California Northern Coastal Dune,#646464
+9133,Mediterranean California Serpentine Foothill and Lower Montane Riparian Woodland and Seep,#51B48D
+9134,Mediterranean California Southern Coastal Dune,#646464
+9136,Mississippi Delta Fresh and Oligohaline Tidal Marsh,#FF9900
+9137,Mississippi Delta Salt and Brackish Tidal Marsh,#FF9900
+9138,Mississippi River Bottomland Depression,#D8D8BF
+9139,Mississippi River High Floodplain (Bottomland) Forest,#64CCCE
+9140,Mississippi River Low Floodplain (Bottomland) Forest,#78C878
+9141,Mississippi River Riparian Forest,#19A0B4
+9142,Mississippi Sound Fresh and Oligohaline Tidal Marsh,#FF9900
+9143,Mississippi Sound Salt and Brackish Tidal Marsh,#FF9900
+9145,North American Warm Desert Active and Stabilized Dune,#646464
+9146,North American Warm Desert Badland,#646464
+9147,North American Warm Desert Bedrock Cliff and Outcrop,#646464
+9148,North American Warm Desert Cienega,#51B48D
+9150,North American Warm Desert Pavement,#646464
+9151,North American Warm Desert Playa,#646464
+9152,North American Warm Desert Riparian Mesquite Bosque Woodland,#51B48D
+9153,North American Warm Desert Volcanic Rockland,#646464
+9154,North American Warm Desert Wash Woodland,#51B48D
+9160,North Pacific Active Volcanic Rock and Cinder Land,#646464
+9165,North Pacific Hardwood-Conifer Swamp,#43A2B5
+9166,North Pacific Herbaceous Bald and Bluff,#523422
+9167,North Pacific Hypermaritime Herbaceous Headland,#C9741E
+9170,North Pacific Lowland Mixed Hardwood-Conifer Forest,#008200
+9171,North Pacific Maritime Coastal Sand Dune and Strand,#646464
+9173,North-Central Appalachian Acidic Cliff and Talus,#646464
+9174,North-Central Appalachian Acidic Swamp,#005C00
+9175,North-Central Appalachian Circumneutral Cliff and Talus,#646464
+9176,North-Central Appalachian Seepage Fen,#5BC3C7
+9177,North-Central Interior and Appalachian Acidic Peatland Woodland,#005C00
+9178,North-Central Interior and Appalachian Rich Swamp,#3289A8
+9179,North-Central Interior Floodplain Forest,#005C00
+9180,North-Central Interior Freshwater Marsh,#5BC3C7
+9181,North-Central Interior Quartzite Glade,#55BBC2
+9182,North-Central Interior Shrub Alkaline Fen,#5BC3C7
+9183,North-Central Interior Shrub Swamp,#5BC3C7
+9184,Northeastern Erosional Bluff,#646464
+9185,Northern Appalachian-Acadian Conifer-Hardwood Acidic Swamp,#BA360E
+9186,Northern Appalachian-Acadian Rocky Heath Outcrop Woodland,#523422
+9187,Northern Atlantic Coastal Plain Basin Peat Swamp,#D8D8BF
+9188,Northern Atlantic Coastal Plain Basin Swamp and Wet Hardwood Forest,#D8D8BF
+9189,Northern Atlantic Coastal Plain Brackish Tidal Marsh,#FF9900
+9190,Northern Atlantic Coastal Plain Calcareous Ravine,#55BBC2
+9191,Northern Atlantic Coastal Plain Fresh and Oligohaline Tidal Marsh,#FF9900
+9192,Northern Atlantic Coastal Plain Pond,#91FF73
+9193,Northern Atlantic Coastal Plain Sandy Beach,#646464
+9195,Northern Atlantic Coastal Plain Riparian and Floodplain Forest,#005C00
+9197,Northern Atlantic Coastal Plain Tidal Salt Marsh,#FF9900
+9198,Northern Atlantic Coastal Plain Tidal Swamp,#D8D8BF
+9202,Northern Great Lakes Coastal Marsh,#FF5C26
+9203,Northern Great Lakes Interdunal Wetland,#FF5C26
+9207,Ozark-Ouachita Riparian Forest,#005C00
+9208,Panhandle Florida Limestone Glade,#74D6CC
+9209,Piedmont Seepage Wetland,#005C00
+9210,Piedmont Upland Depression Swamp,#91FF73
+9211,Red River Large Floodplain Forest,#91FF73
+9213,Sierra Nevada Cliff and Canyon,#646464
+9216,South Florida Bayhead Swamp,#5BC3C7
+9218,South Florida Hydric Hammock,#5BC3C7
+9220,South Florida Pond-apple/Popash Slough,#91FF73
+9221,South Florida Shell Hash Beach,#646464
+9222,South Florida Slough Gator Hole and Willow Head Herbaceous,#91FF73
+9223,South-Central Interior Large Floodplain Forest,#005C00
+9224,South-Central Interior Small Stream and Riparian Forest,#005C00
+9226,Southeast Florida Beach,#646464
+9227,Southeastern Coastal Plain Cliff,#646464
+9228,Southeastern Coastal Plain Interdunal Wetland,#FF9900
+9229,Southeastern Coastal Plain Natural Lakeshore,#5BC3C7
+9230,Southeastern Great Plains Floodplain Forest and Woodland,#005C00
+9231,Southeastern Great Plains Riparian Forest and Woodland,#005C00
+9232,Southern and Central Appalachian Bog and Fen,#005C00
+9233,Southern and Central Appalachian Mafic Glade and Barrens,#002673
+9234,Southern Appalachian Granitic Dome,#646464
+9237,Southern Appalachian Seepage Wetland,#5BC3C7
+9239,Southern Atlantic Coastal Plain Depression Pondshore,#FF9900
+9240,Southern Atlantic Coastal Plain Florida Beach,#646464
+9241,Southern Atlantic Coastal Plain Fresh and Oligohaline Tidal Marsh,#FF9900
+9242,Southern Atlantic Coastal Plain Large River Floodplain Forest,#91FF73
+9243,Southern Atlantic Coastal Plain Salt and Brackish Tidal Marsh,#FF9900
+9244,Southern Atlantic Coastal Plain Sea Island Beach,#646464
+9245,Southern Atlantic Coastal Plain Tidal Wooded Swamp,#D8D8BF
+9246,Southern California Coast Ranges Cliff and Canyon,#646464
+9247,Southern Coastal Plain Blackwater River Floodplain Forest,#91FF73
+9248,Southern Coastal Plain Hydric Hammock,#D8D8BF
+9249,Southern Coastal Plain Nonriverine Basin Swamp,#D8D8BF
+9250,Southern Coastal Plain Oak Dome and Hammock,#91FF73
+9251,Southern Coastal Plain Sinkhole,#646464
+9256,Southern Piedmont Glade and Barrens,#002673
+9257,Southern Piedmont Granite Flatrock and Outcrop,#646464
+9258,Southern Piedmont Large Floodplain Forest,#005C00
+9259,Southern Piedmont Small Floodplain and Riparian Forest,#005C00
+9260,Southern Ridge and Valley Calcareous Glade and Woodland,#002673
+9261,Southern Ridge and Valley Seepage Fen,#5BC3C7
+9262,Southwest Florida Beach,#646464
+9265,Southwestern Great Plains Canyon,#646464
+9266,Tamaulipan Closed Depression Wetland Woodland,#5BC3C7
+9268,Tamaulipan Ramadero,#06357A
+9270,Tamaulipan Saline Thornscrub,#523422
+9272,Temperate Pacific Subalpine-Montane Wet Meadow,#FF7F3B
+9273,Texas Coast Beach,#646464
+9274,Texas Coast Fresh and Oligohaline Tidal Marsh,#FF9900
+9275,Texas Coast Salt and Brackish Tidal Marsh,#FF9900
+9282,West Gulf Coastal Plain Large River Floodplain Forest,#91FF73
+9283,West Gulf Coastal Plain Near-Coast Large River Swamp,#D8D8BF
+9284,West Gulf Coastal Plain Small Stream and River Forest,#91FF73
+9288,Northeastern Interior Calcareous Oak Forest,#55BBC2
+9289,Madrean Mesic Canyon Forest and Woodland,#00ED00
+9290,Southeastern Great Plains Cliff,#646464
+9295,Laurentian-Acadian Sub-boreal Dry-Mesic Pine-Black Spruce-Hardwood Forest,#AEF5E0
+9301,California Ruderal Grassland and Meadow,#FF692E
+9302,Californian Ruderal Forest,#FF3B14
+9307,Great Basin & Intermountain Introduced Annual and Biennial Forbland,#FF692E
+9308,Great Basin & Intermountain Introduced Annual Grassland,#FF692E
+9309,Great Basin & Intermountain Introduced Perennial Grassland and Forbland,#FF692E
+9310,North American Warm Desert Ruderal & Planted Scrub,#FF692E
+9311,North Pacific Maritime Coastal Sand Dune Ruderal Scrub,#FF692E
+9312,Northeastern North American Temperate Forest Plantation,#9E430E
+9314,Northern & Central Native Ruderal Flooded & Swamp Forest,#FF692E
+9315,Northern & Central Native Ruderal Forest,#FF692E
+9316,Northern & Central Plains Ruderal & Planted Shrubland,#FF692E
+9317,Northern & Central Ruderal Shrubland,#FF692E
+9318,Northern & Central Ruderal Wet Meadow & Marsh,#FF692E
+9319,Southeastern Exotic Ruderal Forest,#FF692E
+9320,Southeastern Native Ruderal Flooded & Swamp Forest,#0084A8
+9321,Southeastern Native Ruderal Forest,#FF692E
+9322,Southeastern North American Temperate Forest Plantation,#9E430E
+9323,Southeastern Ruderal Shrubland,#FF692E
+9324,Southeastern Ruderal Wet Meadow & Marsh,#FF692E
+9325,Great Plains Comanchian Ruderal Shrubland,#FF692E
+9326,Southern Vancouverian Lowland Ruderal Shrubland,#FF692E
+9327,Interior West Ruderal Riparian Forest,#FF692E
+9328,Interior Western North American Temperate Ruderal Shrubland,#FF692E
+9329,Western North American Ruderal Wet Shrubland,#FF692E
+9332,Southeastern Exotic Ruderal Flooded & Swamp Forest,#0084A8
+9336,Great Basin & Intermountain Ruderal Shrubland,#FF692E
+9337,California Ruderal Scrub,#FF692E
+9502,Columbia Basin Foothill Riparian Shrubland,#49ABBA
+9503,Great Basin Foothill and Lower Montane Riparian Shrubland,#49ABBA
+9504,Columbia Basin Foothill Riparian Herbaceous,#49ABBA
+9505,Great Basin Foothill and Lower Montane Riparian Herbaceous,#49ABBA
+9512,Northern Rocky Mountain Lower Montane Riparian Shrubland,#49ABBA
+9513,Northwestern Great Plains Floodplain Shrubland,#06357A
+9514,Northwestern Great Plains Floodplain Herbaceous,#06357A
+9515,Northwestern Great Plains Riparian Shrubland,#06357A
+9516,Northwestern Great Plains Riparian Herbaceous,#06357A
+9519,Rocky Mountain Lower Montane-Foothill Riparian Shrubland,#49ABBA
+9526,Western Great Plains Floodplain Shrubland,#06357A
+9527,Western Great Plains Floodplain Herbaceous,#06357A
+9528,Western Great Plains Riparian Shrubland,#06357A
+9529,Western Great Plains Riparian Herbaceous,#06357A
+9533,North American Warm Desert Riparian Herbaceous,#51B48D
+9534,North American Warm Desert Riparian Shrubland,#51B48D
+9535,North American Warm Desert Lower Montane Riparian Shrubland,#51B48D
+9541,Atlantic Coastal Plain Blackwater Stream Floodplain Shrubland,#91FF73
+9542,Atlantic Coastal Plain Blackwater Stream Floodplain Herbaceous,#91FF73
+9559,Central Appalachian River Floodplain Shrubland,#005C00
+9560,Central Appalachian Stream and Riparian Shrubland,#005C00
+9561,Central Appalachian River Floodplain Herbaceous,#005C00
+9562,Central Appalachian Stream and Riparian Herbaceous,#005C00
+9568,Central Texas Coastal Prairie Riparian Shrubland,#91FF73
+9569,Central Texas Coastal Prairie River Floodplain Shrubland,#91FF73
+9570,Central Texas Coastal Prairie Riparian Herbaceous,#91FF73
+9571,Central Texas Coastal Prairie River Floodplain Herbaceous,#91FF73
+9582,East Gulf Coastal Plain Large River Floodplain Shrubland,#91FF73
+9583,East Gulf Coastal Plain Large River Floodplain Herbaceous,#91FF73
+9585,East Gulf Coastal Plain Small Stream and River Floodplain Shrubland,#91FF73
+9586,East Gulf Coastal Plain Small Stream and River Floodplain Herbaceous,#91FF73
+9592,Edwards Plateau Floodplain Terrace Shrubland,#06357A
+9593,Edwards Plateau Floodplain Terrace Herbaceous,#06357A
+9601,Great Lakes Dune Grassland,#FF6229
+9604,Gulf Coast Chenier Plain Fresh and Oligohaline Tidal Marsh Shrubland,#FF9900
+9605,Gulf Coast Chenier Plain Salt and Brackish Tidal Marsh Shrubland,#FF9900
+9611,Laurentian Acidic Rocky Outcrop Shrubland,#AEF5E0
+9616,Laurentian-Acadian Calcareous Rocky Outcrop Shrubland,#D8D8BF
+9617,Laurentian-Acadian Floodplain Shrubland,#3289A8
+9620,Laurentian-Acadian Shrub Swamp,#FF5C26
+9629,Mediterranean California Foothill and Lower Montane Riparian Shrubland,#51B48D
+9633,Mediterranean California Serpentine Foothill and Lower Montane Riparian Shrubland and Seep,#51B48D
+9639,Mississippi River High Floodplain (Bottomland) Shrubland,#64CCCE
+9640,Mississippi River Low Floodplain (Bottomland) Shrubland,#78C878
+9641,Mississippi River High Floodplain (Bottomland) Herbaceous,#64CCCE
+9642,Mississippi River Low Floodplain (Bottomland) Herbaceous,#78C878
+9652,North American Warm Desert Riparian Mesquite Bosque Shrubland,#51B48D
+9654,North American Warm Desert Wash Shrubland,#51B48D
+9667,North Pacific Hypermaritime Shrub Headland,#C9741E
+9677,North-Central Interior and Appalachian Acidic Peatland Shrubland,#005C00
+9679,North-Central Interior Floodplain Shrubland,#005C00
+9682,North-Central Interior Graminoid Alkaline Fen,#5BC3C7
+9683,North-Central Interior Wet Meadow,#5BC3C7
+9686,Northern Appalachian-Acadian Rocky Heath Outcrop Shrubland,#523422
+9695,Northern Atlantic Coastal Plain Riparian and Floodplain Shrubland,#005C00
+9696,Northern Atlantic Coastal Plain Riparian and Floodplain Herbaceous,#005C00
+9707,Ozark-Ouachita Riparian Shrubland,#005C00
+9708,Ozark-Ouachita Riparian Herbaceous,#005C00
+9722,South Florida Slough Gator Hole and Willow Head Woodland,#91FF73
+9723,South-Central Interior Large Floodplain Shrubland,#005C00
+9724,South-Central Interior Small Stream and Riparian Shrubland,#005C00
+9725,South-Central Interior Large Floodplain Herbaceous,#005C00
+9726,South-Central Interior Small Stream and Riparian Herbaceous,#005C00
+9730,Southeastern Great Plains Floodplain Shrubland,#005C00
+9731,Southeastern Great Plains Riparian Shrubland,#005C00
+9732,Southeastern Great Plains Floodplain Herbaceous,#005C00
+9733,Southeastern Great Plains Riparian Herbaceous,#005C00
+9742,Southern Atlantic Coastal Plain Large River Floodplain Shrubland,#91FF73
+9743,Southern Atlantic Coastal Plain Large River Floodplain Herbaceous,#91FF73
+9758,Southern Piedmont Large Floodplain Shrubland,#005C00
+9759,Southern Piedmont Small Floodplain and Riparian Shrubland,#005C00
+9760,Southern Piedmont Large Floodplain Herbaceous,#005C00
+9761,Southern Piedmont Small Floodplain and Riparian Herbaceous,#005C00
+9766,Tamaulipan Closed Depression Wetland Shrubland,#5BC3C7
+9774,Texas Coast Fresh and Oligohaline Tidal Marsh Shrubland,#FF9900
+9775,Texas Coast Salt and Brackish Tidal Marsh Shrubland,#FF9900
+9782,West Gulf Coastal Plain Large River Floodplain Shrubland,#91FF73
+9783,West Gulf Coastal Plain Large River Floodplain Herbaceous,#91FF73
+9784,West Gulf Coastal Plain Small Stream and River Shrubland,#91FF73
+9785,West Gulf Coastal Plain Small Stream and River Herbaceous,#91FF73
+9810,North American Warm Desert Ruderal & Planted Grassland,#FF692E
+9811,North Pacific Maritime Coastal Sand Dune Ruderal Herb Vegetation,#FF692E
+9816,Northern & Central Plains Ruderal & Planted Grassland,#FF692E
+9817,Northern & Central Ruderal Meadow,#FF692E
+9823,Southeastern Ruderal Grassland,#FF692E
+9825,Great Plains Comanchian Ruderal Grassland,#FF692E
+9826,Southern Vancouverian Lowland Ruderal Grassland,#FF692E
+9827,Interior West Ruderal Riparian Scrub,#FF692E
+9828,Interior Western North American Temperate Ruderal Grassland,#FF692E
+9829,Western North American Ruderal Wet Meadow & Marsh,#FF692E
+9993,West Gulf Coastal Plain Flatwoods Pond,#FF9900
+9994,West Gulf Coastal Plain Herbaceous Seep and Bog,#FF9900
