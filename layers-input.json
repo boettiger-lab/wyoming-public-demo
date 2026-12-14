@@ -48,8 +48,15 @@
       "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/stac-collection.json",
       "assets": [
         {
-          "id": "nlcd-cog-2024",
-          "display_name": "NLCD 2024 Land Cover",
+          "id": "nlcd-cog-2025",
+          "display_name": "NLCD Land Cover",
+          "versions": [
+            { "label": "1985", "asset_id": "nlcd-cog-1985" },
+            { "label": "2000", "asset_id": "nlcd-cog-2000" },
+            { "label": "2010", "asset_id": "nlcd-cog-2010" },
+            { "label": "2025", "asset_id": "nlcd-cog-2025" }
+          ],
+          "default_version": "2025",
           "group": "Land Cover",
           "paint": {
             "raster-opacity": 0.5
@@ -245,7 +252,7 @@
             "show_track_line": false,
             "show_labels": false,
             "trail_hours": 168,
-            "dot_radius": 3
+            "dot_radius": 5
           },
           "default_style": {
             "line-color": [
