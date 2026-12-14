@@ -1,0 +1,18 @@
+[
+  {"at": "opening", "after": 1.0, "for": 6, "x": 960, "text": "GPS-collared elk, mule deer and pronghorn migrate across Wyoming each spring and fall."},
+  {"at": "opening", "after": 13, "for": 8, "x": 960, "text": "The Red Desert to Hoback mule deer travel north along the Wind River Range toward the Hoback Basin."},
+  {"at": "slowend:fly-in", "after": -9, "for": 7, "x": 960, "text": "North of the Hoback Basin the Teton Range rises above Jackson Hole."},
+  {"at": "sidebar", "after": 0.5, "for": 6, "text": "This is a live session in GLEN, a map app on a shared catalog of cloud-native data."},
+  {"at": "info", "after": 0.5, "for": 8, "text": "The info button opens each layer's description from the catalog."},
+  {"at": "raster", "after": 0.3, "for": 4, "text": "Rasters such as sagebrush cover come from cloud-optimized GeoTIFFs."},
+  {"at": "vector", "after": 0.3, "for": 4, "text": "Vector layers such as mule deer crucial range come from PMTiles."},
+  {"at": "ownership", "after": 0.3, "for": 5, "text": "Land ownership from the BLM shows private land along the routes."},
+  {"at": "hexgrid", "after": 0.3, "for": 9, "text": "Every dataset is also indexed to the H3 hexagon grid, which refines as the map zooms toward Pinedale."},
+  {"at": "nlcd", "after": 0.5, "for": 13, "text": "Annual NLCD land cover shows Pinedale and the gas field to its south in 1985 and in 2025."},
+  {"at": "ask:herd", "after": 0, "for": 6, "text": "The chat agent works the same map with the same tools."},
+  {"at": "ask:pinch", "after": 0, "for": 7, "text": "Routes and land ownership share one H3 grid, so the agent finds the private pinch points in one query."},
+  {"at": "done:pinch", "after": 0, "for": 8, "text": "It publishes the result as a new hex layer."},
+  {"at": "ask:developed", "after": 0, "for": 7, "text": "The same grid joins the routes to forty years of land cover."},
+  {"at": "fly-out", "after": 1, "for": 7, "x": 960, "text": "The migrations return each fall along the same paths."},
+  {"at": "end", "after": 0, "for": 5, "x": 960, "text": "GLEN is open source at github.com/SchmidtDSE/glen."}
+]
