@@ -204,7 +204,7 @@ class Session:
         await asyncio.sleep(0.3)
 
     async def ensure_tab(self, tab):
-        if not await self.page.evaluate(f"document.querySelector('.sidebar-tab[data-tab={tab}]').classList.contains('active')"):
+        if not await self.page.evaluate(f"document.querySelector('.sidebar-tab[data-tab={tab}]').getAttribute('aria-selected') === 'true'"):
             await self.click(f".sidebar-tab[data-tab={tab}]")
             await asyncio.sleep(0.6)
 

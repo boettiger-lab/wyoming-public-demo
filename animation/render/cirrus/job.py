@@ -47,7 +47,7 @@ ap.add_argument("--gpu", metavar="PRODUCT", nargs="?", const="Quadro-RTX-8000-SH
                 help="draw on one GPU slice (default an RTX 8000) instead of SwiftShader")
 ap.add_argument("--frames", help="test: render only these frames, e.g. 150-209,2460-2489, and upload them")
 a = ap.parse_args()
-WORKERS, CPU, MEM = a.workers, a.cpu or (a.workers if a.gpu else 2 * a.workers), f"{max(12, 3 * a.workers)}Gi"
+WORKERS, CPU, MEM = a.workers, a.cpu or (a.workers if a.gpu else 2 * a.workers), f"{max(16, 4 * a.workers)}Gi"
 name = Path(a.storyboard).stem
 GPU_TAG = ("-gb10" if "GB10" in a.gpu else "-rtx8000" if "RTX-8000" in a.gpu else "-gpu") if a.gpu else ""
 jobset = f"film-{name}-{a.ref[:7]}-w{a.workers}{GPU_TAG}" + ("-test" if a.frames else "")
@@ -130,13 +130,13 @@ jobs:
           env:
 {chr(10).join(lines)}
           resources:
-            requests: {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 24Gi{gpu}}}
-            limits:   {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 24Gi{gpu}}}
+            requests: {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 64Gi{gpu}}}
+            limits:   {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 64Gi{gpu}}}
           volumeMounts:
             - {{name: work, mountPath: /work}}
             - {{name: shm, mountPath: /dev/shm}}
       volumes:
-        - {{name: work, emptyDir: {{sizeLimit: 22Gi}}}}
+        - {{name: work, emptyDir: {{sizeLimit: 60Gi}}}}
         - {{name: shm, emptyDir: {{medium: Memory, sizeLimit: 4Gi}}}}
 """
 out = Path(__file__).parent / f"{jobset}.yaml"

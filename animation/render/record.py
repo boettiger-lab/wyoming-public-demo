@@ -57,7 +57,11 @@ def available_mb():
         limit = (cg / "memory.max").read_text().strip()
         if limit == "max":
             return None
-        return (int(limit) - int((cg / "memory.current").read_text())) / 2**20
+        used = int((cg / "memory.current").read_text())
+        # Page cache from files the job has written can be reclaimed, so it is not counted as used.
+        stat = dict(l.split() for l in (cg / "memory.stat").read_text().splitlines())
+        used -= int(stat.get("inactive_file", 0))
+        return (int(limit) - used) / 2**20
     except OSError:
         return None
 
