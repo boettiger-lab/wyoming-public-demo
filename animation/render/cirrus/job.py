@@ -130,13 +130,13 @@ jobs:
           env:
 {chr(10).join(lines)}
           resources:
-            requests: {{cpu: "{CPU}", memory: "{MEM}"{gpu}}}
-            limits:   {{cpu: "{CPU}", memory: "{MEM}"{gpu}}}
+            requests: {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 24Gi{gpu}}}
+            limits:   {{cpu: "{CPU}", memory: "{MEM}", ephemeral-storage: 24Gi{gpu}}}
           volumeMounts:
             - {{name: work, mountPath: /work}}
             - {{name: shm, mountPath: /dev/shm}}
       volumes:
-        - {{name: work, emptyDir: {{sizeLimit: 20Gi}}}}
+        - {{name: work, emptyDir: {{sizeLimit: 22Gi}}}}
         - {{name: shm, emptyDir: {{medium: Memory, sizeLimit: 4Gi}}}}
 """
 out = Path(__file__).parent / f"{jobset}.yaml"
