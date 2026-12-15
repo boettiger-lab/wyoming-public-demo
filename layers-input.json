@@ -318,6 +318,24 @@
       ]
     },
     {
+      "collection_id": "fire/usgs-fires-2021/combined",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-fire/usgs-fires-2021/combined/collection.json",
+      "assets": [
+        {
+          "id": "combined-pmtiles",
+          "display_name": "Wildfire Perimeters (USGS, 1878–2021)",
+          "group": "Fire",
+          "visible": false,
+          "tooltip_fields": [
+            "Listed_Fire_Names",
+            "Fire_Year",
+            "Assigned_Fire_Type",
+            "GIS_Acres"
+          ]
+        }
+      ]
+    },
+    {
       "collection_id": "census-2024-county",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/stac-collection.json",
       "assets": [
