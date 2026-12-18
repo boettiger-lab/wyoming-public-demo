@@ -16,8 +16,8 @@
   {"at": "houses", "after": 0.3, "for": 6, "text": "With the hex layer off, the satellite image shows the buildings and roads in those cells."},
   {"at": "ask:routes", "after": 0, "for": 6, "text": "The agent swaps the animation for the herd's mapped migration routes."},
   {"at": "ask:corridor", "after": 0, "for": 7, "text": "Then it joins the new development to the cells the routes cross."},
-  {"at": "story", "after": 1, "for": 9, "x": 960, "text": "Developed land in the herd's corridor grew from about 5 to 9 square kilometres between 1985 and 2025."},
-  {"at": "story", "after": 11, "for": 8, "x": 960, "text": "Most of the new development is in and around Pinedale."},
+  {"at": "story", "after": 1, "for": 9, "x": 960, "text": "Of the 13.3 square kilometres developed in Sublette County since 1985, 3.5 lie in the herd's migration corridor."},
+  {"at": "story", "after": 11, "for": 8, "x": 960, "text": "Most of that new development is in and around Pinedale."},
   {"at": "ask:unfilter", "after": 0, "for": 6, "text": "Without the herd filter, every collared herd in Wyoming migrates on the same clock."},
   {"at": "fly-out", "after": 1, "for": 8, "x": 960, "text": "Elk are orange, mule deer yellow, pronghorn blue and moose green."},
   {"at": "end", "after": 0, "for": 6, "x": 960, "text": "GLEN is open source at github.com/SchmidtDSE/glen."}

@@ -1,3 +1,2 @@
-{"slowend:overhead": 1.5, "sidebar": 4, "info": 9, "raster": 6, "vector": 6, "ownership": 5, "hexgrid": 12, "nlcd": 16,
- "herd": 4, "ask:herd": 5, "done:herd": 12, "pinch": 4, "ask:pinch": 5, "done:pinch": 18,
- "developed": 4, "ask:developed": 5, "done:developed": 18, "outro": 5, "clock": 3}
+{"nlcd": 26, "urban": 6, "done:urban": 14, "slowend:to-pinedale": 22, "routes": 5, "done:routes": 6,
+ "corridor": 5, "done:corridor": 12, "unroute": 4, "unfilter": 6, "done:unfilter": 8}
