@@ -242,7 +242,7 @@
       43.66
      ],
      "zoom": 11.6,
-     "pitch": 78,
+     "pitch": 72,
      "bearing": -70
     },
     {
@@ -251,7 +251,7 @@
       43.8
      ],
      "zoom": 11.7,
-     "pitch": 78,
+     "pitch": 72,
      "bearing": -40
     }
    ]
@@ -685,7 +685,7 @@
   {
    "do": "ask",
    "name": "unfilter",
-   "text": "Hide the hex layers, then show the animated migrations again with no herd filter, so every herd and species migrates."
+   "text": "Without moving the map, hide the hex layers, then show the animated migrations again with no herd filter, so every herd and species migrates."
   },
   {
    "do": "read",
@@ -704,7 +704,7 @@
   },
   {
    "do": "clock",
-   "date": "04-28"
+   "date": "04-12"
   },
   {
    "do": "sidebar",
@@ -719,9 +719,17 @@
    "name": "fly-out",
    "s": 32,
    "slow": 4,
-   "anim": 0.5,
+   "anim": 0.45,
    "keys": [
-    null,
+    {
+     "center": [
+      -109.9,
+      42.86
+     ],
+     "zoom": 11.6,
+     "pitch": 64,
+     "bearing": 40
+    },
     {
      "center": [
       -109.75,
