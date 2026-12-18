@@ -48,6 +48,14 @@ INIT_JS = r"""
     get() { return lib; },
     set(v) { lib = v; try { hook(v); } catch (e) {} },
   });
+  // The animated layers, so a clock step can set their date with the layer's own
+  // setTime: each binds its frame callback, _tick, to itself.
+  window.__anims = [];
+  const bind = Function.prototype.bind;
+  Function.prototype.bind = function (t, ...a) {
+    if (this.name === '_tick' && t && typeof t.setTime === 'function' && !window.__anims.includes(t)) window.__anims.push(t);
+    return bind.call(this, t, ...a);
+  };
   // Slow motion: animation callbacks get a clock that runs at __timeRate, so
   // the migrations slow down with the camera while a flight is recorded slowly
   // and compose.py plays it back at speed. MapLibre's own easing uses
@@ -217,6 +225,10 @@ class Session:
             await self.click(f".sidebar-tab[data-tab={tab}]")
             await asyncio.sleep(0.6)
 
+    async def do_tab(self, st):
+        """Open a sidebar tab, unless it is already open."""
+        await self.ensure_tab(st["tab"])
+
     async def do_wheel(self, st):
         """Zoom with the mouse wheel about a point until the map reaches a zoom."""
         x, y = await self.project(st["at"])
@@ -321,17 +333,22 @@ class Session:
     async def do_fly(self, st):
         """Fly the camera through keyframes, as a pilot would.
 
+        ANIM sets how fast the migrations play during the flight, as a multiple
+        of their normal speed in the film: below 1 the herd keeps pace with a
+        camera following it, above 1 a season passes quickly.
+
         The flight is recorded SLOW times slower than it plays, with the page's
         animations slowed to match, so the film gets SLOW times the frames and the
         tiles have time to load; compose.py speeds the stretch back up. The camera
         follows a Catmull-Rom curve through the keyframes, eased at both ends. The
         pointer is hidden while the camera moves."""
         k = st.get("slow", 1)
+        anim = st.get("anim", 1)  # the migrations' speed in the film, as a multiple of normal
         await self.page.evaluate("() => { const c = document.getElementById('demo-cursor'); if (c) c.style.opacity = 0; }")
         self.mark(f"slow:{st['name']}", factor=k)
-        await self.page.evaluate("""async ([keys, secs, k]) => {
+        await self.page.evaluate("""async ([keys, secs, k, anim]) => {
             const m = window.__demoMap;
-            window.__timeRate = 1 / k;
+            window.__timeRate = anim / k;
             const ease = u => u * u * u * (u * (u * 6 - 15) + 10);
             const merc = ([lng, lat]) => [lng / 360 + 0.5, 0.5 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI)];
             const unmerc = ([x, y]) => [(x - 0.5) * 360, 360 / Math.PI * Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) - 90];
@@ -354,18 +371,23 @@ class Session:
                 requestAnimationFrame(step);
             });
             window.__timeRate = 1;
-        }""", [st["keys"], st["s"], k])
+        }""", [st["keys"], st["s"], k, anim])
         self.mark(f"slowend:{st['name']}")
         await self.page.evaluate("() => { const c = document.getElementById('demo-cursor'); if (c) c.style.opacity = 1; }")
 
     async def do_clock(self, st):
-        """Move the animated layers' seasonal clock forward to a date (MM-DD).
+        """Set the animated layers' seasonal clock to a date (MM-DD).
 
-        The app has no date control, so this advances the clock the animation
-        callbacks see, as if time had passed. It reads the date the panel shows
-        and assumes CYCLE_SECONDS per year at speed 1."""
+        The app has no date control for the reader, so this calls each layer's
+        own setTime, the method the agent's set_time tool uses. Without it, it
+        advances the clock the animation callbacks see, as if time had passed."""
         shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
             .map(e => e.textContent.trim()).find(Boolean) || ''""")
+        n = await self.page.evaluate("d => { for (const a of window.__anims) a.setTime({date: d}); return window.__anims.length; }", st["date"])
+        if n:
+            await asyncio.sleep(0.3)
+            self.mark("clock", shown=shown, to=st["date"], layers=n)
+            return
         try:
             now = time.strptime(f"{shown} 2001", "%d %b %Y").tm_yday
         except ValueError:
@@ -464,6 +486,14 @@ async def main(script, out):
         if cfg.get("layers_input"):
             # The take uses this branch's layer list in place of the deployed one.
             body = (Path(script).parent / cfg["layers_input"]).read_text()
+            if cfg.get("layers_input_patch"):
+                # Settings for this take only, by asset id: the opening's herd filter.
+                li = json.loads(body)
+                for c in li["collections"]:
+                    for a in (c.get("assets", []) if isinstance(c, dict) else []):
+                        if isinstance(a, dict) and a.get("id") in cfg["layers_input_patch"]:
+                            a.update(cfg["layers_input_patch"][a["id"]])
+                body = json.dumps(li)
             await page.route("**/layers-input.json", lambda r: r.fulfill(body=body, content_type="application/json"))
         await page.goto(cfg["url"], wait_until="load")
         # Animated layers keep loading data, so map.loaded() may never settle.
