@@ -233,26 +233,26 @@
       43.45
      ],
      "zoom": 10.6,
-     "pitch": 72,
-     "bearing": -40
-    },
-    {
-     "center": [
-      -110.7,
-      43.66
-     ],
-     "zoom": 11.6,
-     "pitch": 72,
+     "pitch": 70,
      "bearing": -70
     },
     {
      "center": [
+      -110.68,
+      43.62
+     ],
+     "zoom": 11.4,
+     "pitch": 72,
+     "bearing": -78
+    },
+    {
+     "center": [
       -110.76,
-      43.8
+      43.68
      ],
      "zoom": 11.7,
      "pitch": 72,
-     "bearing": -40
+     "bearing": -86
     }
    ]
   },
