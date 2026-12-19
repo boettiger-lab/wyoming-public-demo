@@ -44,6 +44,15 @@
   },
   "collections": [
     {
+      "collection_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+      "display_name": "Sentinel-2 True Colour",
+      "group": "Imagery",
+      "imagery": {
+        "datetime": "{{YEAR}}-05-01/{{YEAR}}-06-30",
+        "max_cloud": 10
+      }
+    },
+    {
       "collection_id": "basemaps/bmng-2004",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-basemaps/bmng-2004/collection.json",
       "assets": [
@@ -640,16 +649,31 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/controls.js",
+      "options": {
+        "controls": [
+          {
+            "id": "year",
+            "label": "Imagery year",
+            "token": "YEAR",
+            "control": "slider",
+            "options": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+            "default": 2025
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.7.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/uploads.js",
       "options": {}
     }
   ]
