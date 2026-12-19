@@ -49,7 +49,8 @@
       "group": "Imagery",
       "imagery": {
         "datetime": "{{YEAR}}-05-01/{{YEAR}}-06-30",
-        "max_cloud": 10
+        "max_cloud": 10,
+        "prefer": "date"
       }
     },
     {
@@ -649,7 +650,7 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/controls.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@c625df07051a938213d9d6bd72902330f0017f1c/core/plugins/controls.js",
       "options": {
         "controls": [
           {
@@ -664,16 +665,16 @@
       }
     },
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@c625df07051a938213d9d6bd72902330f0017f1c/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@c625df07051a938213d9d6bd72902330f0017f1c/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@c625df07051a938213d9d6bd72902330f0017f1c/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.9.0/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@c625df07051a938213d9d6bd72902330f0017f1c/core/plugins/uploads.js",
       "options": {}
     }
   ]
