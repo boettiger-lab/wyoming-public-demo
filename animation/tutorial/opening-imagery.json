@@ -306,5 +306,9 @@
    "do": "wait",
    "s": 3
   }
- ]
+ ],
+ "glen": "c625df07051a938213d9d6bd72902330f0017f1c",
+ "imagery_settings": {
+  "prefer": "date"
+ }
 }

@@ -23,6 +23,7 @@ import base64
 import json
 import math
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -534,7 +535,22 @@ async def main(script, out):
                         if isinstance(a, dict) and a.get("id") in cfg["layers_input_patch"]:
                             a.update(cfg["layers_input_patch"][a["id"]])
                 body = json.dumps(li)
+            if cfg.get("imagery_settings"):
+                # Settings for this take only, for every STAC imagery layer.
+                li = json.loads(body)
+                for c in li["collections"]:
+                    if isinstance(c, dict) and "imagery" in c:
+                        c["imagery"].update(cfg["imagery_settings"])
+                body = json.dumps(li)
+            if cfg.get("glen"):
+                body = re.sub(r"glen@[\w.]+", f"glen@{cfg['glen']}", body)
             await page.route("**/layers-input.json", lambda r: r.fulfill(body=body, content_type="application/json"))
+        if cfg.get("glen"):
+            # The take loads GLEN at this commit: the branch's page, with every
+            # GLEN URL moved to it.
+            page_html = re.sub(r"glen@[\w.]+", f"glen@{cfg['glen']}",
+                               (Path(script).parent / cfg.get("index_html", "../../index.html")).read_text())
+            await page.route(cfg["url"], lambda r: r.fulfill(body=page_html, content_type="text/html"))
         await page.goto(cfg["url"], wait_until="load")
         # Animated layers keep loading data, so map.loaded() may never settle.
         await page.wait_for_function("!!window.__demoMap", timeout=300000)
