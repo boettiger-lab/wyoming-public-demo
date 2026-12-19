@@ -114,7 +114,8 @@
      "pitch": 55,
      "bearing": -35
     }
-   ]
+   ],
+   "anim": 1.25
   },
   {
    "do": "mark",
@@ -136,7 +137,8 @@
      "pitch": 57,
      "bearing": -35
     }
-   ]
+   ],
+   "anim": 1.25
   },
   {
    "do": "mark",
@@ -147,7 +149,7 @@
    "name": "follow",
    "s": 26,
    "slow": 4,
-   "anim": 0.35,
+   "anim": 0.44,
    "keys": [
     null,
     {
@@ -224,7 +226,7 @@
    "name": "tetons",
    "s": 14,
    "slow": 4,
-   "anim": 0.35,
+   "anim": 0.44,
    "keys": [
     null,
     {
@@ -289,7 +291,8 @@
      "pitch": 0,
      "bearing": 0
     }
-   ]
+   ],
+   "anim": 1.25
   },
   {
    "do": "mark",
@@ -301,7 +304,7 @@
   },
   {
    "do": "wait",
-   "s": 10
+   "s": 12.5
   },
   {
    "do": "mark",
@@ -719,7 +722,7 @@
    "name": "fly-out",
    "s": 32,
    "slow": 4,
-   "anim": 0.45,
+   "anim": 0.56,
    "keys": [
     {
      "center": [
