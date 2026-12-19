@@ -84,7 +84,7 @@
    "do": "fly",
    "name": "fly-in",
    "s": 16,
-   "slow": 4,
+   "slow": 6,
    "keys": [
     {
      "center": [
@@ -119,7 +119,7 @@
       41.88
      ],
      "zoom": 8.4,
-     "pitch": 55,
+     "pitch": 45,
      "bearing": -35
     }
    ],
@@ -142,7 +142,7 @@
       41.95
      ],
      "zoom": 8.7,
-     "pitch": 57,
+     "pitch": 45,
      "bearing": -35
     }
    ],
@@ -156,7 +156,7 @@
    "do": "fly",
    "name": "follow",
    "s": 26,
-   "slow": 4,
+   "slow": 8,
    "anim": 0.44,
    "keys": [
     null,
@@ -166,7 +166,7 @@
       42.1
      ],
      "zoom": 8.8,
-     "pitch": 58,
+     "pitch": 45,
      "bearing": -35
     },
     {
@@ -175,7 +175,7 @@
       42.42
      ],
      "zoom": 8.8,
-     "pitch": 58,
+     "pitch": 45,
      "bearing": -36
     },
     {
@@ -184,7 +184,7 @@
       42.66
      ],
      "zoom": 8.8,
-     "pitch": 58,
+     "pitch": 45,
      "bearing": -38
     },
     {
@@ -193,7 +193,7 @@
       42.81
      ],
      "zoom": 8.9,
-     "pitch": 58,
+     "pitch": 45,
      "bearing": -38
     },
     {
@@ -202,7 +202,7 @@
       42.96
      ],
      "zoom": 9.0,
-     "pitch": 58,
+     "pitch": 45,
      "bearing": -36
     },
     {
@@ -211,7 +211,7 @@
       43.05
      ],
      "zoom": 9.1,
-     "pitch": 60,
+     "pitch": 45,
      "bearing": -30
     },
     {
@@ -220,7 +220,7 @@
       43.1
      ],
      "zoom": 9.2,
-     "pitch": 60,
+     "pitch": 45,
      "bearing": -25
     }
    ]
@@ -233,7 +233,7 @@
    "do": "fly",
    "name": "tetons",
    "s": 14,
-   "slow": 4,
+   "slow": 6,
    "anim": 0.44,
    "keys": [
     null,
@@ -243,7 +243,7 @@
       43.45
      ],
      "zoom": 10.6,
-     "pitch": 70,
+     "pitch": 60,
      "bearing": -70
     },
     {
@@ -252,7 +252,7 @@
       43.62
      ],
      "zoom": 11.4,
-     "pitch": 72,
+     "pitch": 60,
      "bearing": -78
     },
     {
@@ -261,7 +261,7 @@
       43.68
      ],
      "zoom": 11.7,
-     "pitch": 72,
+     "pitch": 60,
      "bearing": -86
     }
    ]
@@ -278,7 +278,7 @@
    "do": "fly",
    "name": "overview",
    "s": 10,
-   "slow": 2,
+   "slow": 3,
    "keys": [
     null,
     {
@@ -309,6 +309,8 @@
  ],
  "glen": "c625df07051a938213d9d6bd72902330f0017f1c",
  "imagery_settings": {
-  "prefer": "date"
+  "prefer": "date",
+  "max_items": 96,
+  "min_zoom": 7
  }
 }

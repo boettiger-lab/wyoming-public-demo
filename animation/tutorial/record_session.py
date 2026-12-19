@@ -491,6 +491,22 @@ class Session:
         whether the last month's scenes were dropped."""
         year, every = cfg["year"], cfg.get("refresh", 2)
         last = None
+        if cfg.get("render"):
+            # A preview of a band expression in place of the true-colour asset,
+            # which GLEN's imagery layer cannot draw yet: each scene's tiles come
+            # from TiTiler's STAC endpoint for its item. A test take only.
+            await self.page.wait_for_function("!!window.__imagery", timeout=120000)
+            await self.page.evaluate("""r => { const i = window.__imagery;
+                const base = i.tileUrl('https://example.com/x.tif').split('/cog/')[0];
+                const q = new URLSearchParams({expression: r.expression, asset_as_band: 'true', rescale: r.rescale, colormap_name: r.colormap_name});
+                for (const a of r.assets) q.append('assets', a);
+                i.tileUrl = (href) => {
+                    const id = href.split('/').slice(-2, -1)[0];
+                    const item = `${i.api}/collections/${i.collection}/items/${id}`;
+                    return `${base}/stac/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=${encodeURIComponent(item)}&${q}`;
+                };
+                return base; }""", cfg["render"])
+            self.mark("imagery:render", **cfg["render"])
         while True:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
