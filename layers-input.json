@@ -44,6 +44,71 @@
   },
   "collections": [
     {
+      "collection_id": "basemaps/bmng-2004",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-basemaps/bmng-2004/collection.json",
+      "assets": [
+        {
+          "id": "2004-05",
+          "display_name": "Blue Marble Monthly Satellite Mosaic",
+          "versions": [
+            {
+              "label": "January",
+              "asset_id": "2004-01"
+            },
+            {
+              "label": "February",
+              "asset_id": "2004-02"
+            },
+            {
+              "label": "March",
+              "asset_id": "2004-03"
+            },
+            {
+              "label": "April",
+              "asset_id": "2004-04"
+            },
+            {
+              "label": "May",
+              "asset_id": "2004-05"
+            },
+            {
+              "label": "June",
+              "asset_id": "2004-06"
+            },
+            {
+              "label": "July",
+              "asset_id": "2004-07"
+            },
+            {
+              "label": "August",
+              "asset_id": "2004-08"
+            },
+            {
+              "label": "September",
+              "asset_id": "2004-09"
+            },
+            {
+              "label": "October",
+              "asset_id": "2004-10"
+            },
+            {
+              "label": "November",
+              "asset_id": "2004-11"
+            },
+            {
+              "label": "December",
+              "asset_id": "2004-12"
+            }
+          ],
+          "default_version": "May",
+          "group": "Imagery",
+          "paint": {
+            "raster-opacity": 1
+          }
+        }
+      ]
+    },
+    {
       "collection_id": "nlcd",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/stac-collection.json",
       "assets": [
