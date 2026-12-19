@@ -1,0 +1,310 @@
+{
+ "title": "Opening of the Wyoming tutorial over Sentinel-2 imagery",
+ "url": "https://wyoming-public-demo.nrp-nautilus.io/",
+ "size": [
+  1920,
+  1080
+ ],
+ "layers_input": "../../layers-input.json",
+ "layers_input_patch": {
+  "ungulate-routes-wy-timed-geojson": {
+   "default_filter": [
+    "==",
+    [
+     "get",
+     "herd"
+    ],
+    "RedDesertRoutesVer12019update"
+   ]
+  }
+ },
+ "setup": [
+  {
+   "do": "click",
+   "sel": ".sidebar-tab[data-tab=layers]"
+  },
+  {
+   "do": "click",
+   "sel": ".basemap-btn[data-basemap=satellite]"
+  },
+  {
+   "do": "click",
+   "sel": "#globe-btn"
+  },
+  {
+   "do": "toggle",
+   "match": "ungulate-routes-pmtiles",
+   "on": false
+  },
+  {
+   "do": "toggle",
+   "match": "ungulate-routes-wy-timed",
+   "on": true
+  },
+  {
+   "do": "toggle",
+   "match": "sentinel",
+   "on": true
+  },
+  {
+   "do": "jump",
+   "camera": {
+    "center": [
+     -100,
+     32
+    ],
+    "zoom": 1.3,
+    "pitch": 0,
+    "bearing": 0
+   }
+  },
+  {
+   "do": "sidebar",
+   "show": false
+  },
+  {
+   "do": "wait",
+   "s": 4
+  },
+  {
+   "do": "clock",
+   "date": "01-16"
+  }
+ ],
+ "settle": 2,
+ "imagery_follow": {
+  "year": 2019
+ },
+ "steps": [
+  {
+   "do": "mark",
+   "name": "opening"
+  },
+  {
+   "do": "fly",
+   "name": "fly-in",
+   "s": 16,
+   "slow": 4,
+   "keys": [
+    {
+     "center": [
+      -100,
+      32
+     ],
+     "zoom": 1.3,
+     "pitch": 0,
+     "bearing": 0
+    },
+    {
+     "center": [
+      -106,
+      38.5
+     ],
+     "zoom": 3.2,
+     "pitch": 15,
+     "bearing": -8
+    },
+    {
+     "center": [
+      -108.6,
+      41.5
+     ],
+     "zoom": 6.4,
+     "pitch": 40,
+     "bearing": -20
+    },
+    {
+     "center": [
+      -108.95,
+      41.88
+     ],
+     "zoom": 8.4,
+     "pitch": 55,
+     "bearing": -35
+    }
+   ],
+   "anim": 1.25
+  },
+  {
+   "do": "mark",
+   "name": "winter"
+  },
+  {
+   "do": "fly",
+   "name": "winter",
+   "s": 9,
+   "slow": 1,
+   "keys": [
+    null,
+    {
+     "center": [
+      -109.0,
+      41.95
+     ],
+     "zoom": 8.7,
+     "pitch": 57,
+     "bearing": -35
+    }
+   ],
+   "anim": 1.25
+  },
+  {
+   "do": "mark",
+   "name": "follow"
+  },
+  {
+   "do": "fly",
+   "name": "follow",
+   "s": 26,
+   "slow": 4,
+   "anim": 0.44,
+   "keys": [
+    null,
+    {
+     "center": [
+      -109.06,
+      42.1
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -35
+    },
+    {
+     "center": [
+      -109.22,
+      42.42
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -36
+    },
+    {
+     "center": [
+      -109.44,
+      42.66
+     ],
+     "zoom": 8.8,
+     "pitch": 58,
+     "bearing": -38
+    },
+    {
+     "center": [
+      -109.63,
+      42.81
+     ],
+     "zoom": 8.9,
+     "pitch": 58,
+     "bearing": -38
+    },
+    {
+     "center": [
+      -109.83,
+      42.96
+     ],
+     "zoom": 9.0,
+     "pitch": 58,
+     "bearing": -36
+    },
+    {
+     "center": [
+      -110.05,
+      43.05
+     ],
+     "zoom": 9.1,
+     "pitch": 60,
+     "bearing": -30
+    },
+    {
+     "center": [
+      -110.25,
+      43.1
+     ],
+     "zoom": 9.2,
+     "pitch": 60,
+     "bearing": -25
+    }
+   ]
+  },
+  {
+   "do": "mark",
+   "name": "tetons"
+  },
+  {
+   "do": "fly",
+   "name": "tetons",
+   "s": 14,
+   "slow": 4,
+   "anim": 0.44,
+   "keys": [
+    null,
+    {
+     "center": [
+      -110.55,
+      43.45
+     ],
+     "zoom": 10.6,
+     "pitch": 70,
+     "bearing": -70
+    },
+    {
+     "center": [
+      -110.68,
+      43.62
+     ],
+     "zoom": 11.4,
+     "pitch": 72,
+     "bearing": -78
+    },
+    {
+     "center": [
+      -110.76,
+      43.68
+     ],
+     "zoom": 11.7,
+     "pitch": 72,
+     "bearing": -86
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "s": 1.5
+  },
+  {
+   "do": "mark",
+   "name": "overview"
+  },
+  {
+   "do": "fly",
+   "name": "overview",
+   "s": 10,
+   "slow": 2,
+   "keys": [
+    null,
+    {
+     "center": [
+      -110.2,
+      43.3
+     ],
+     "zoom": 9.0,
+     "pitch": 45,
+     "bearing": -15
+    },
+    {
+     "center": [
+      -109.45,
+      42.5
+     ],
+     "zoom": 7.8,
+     "pitch": 0,
+     "bearing": 0
+    }
+   ],
+   "anim": 1.25
+  },
+  {
+   "do": "wait",
+   "s": 3
+  }
+ ]
+}

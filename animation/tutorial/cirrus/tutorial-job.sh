@@ -20,7 +20,7 @@ if [ -n "$BEST" ]; then export RECORD_CHROME="$BEST"; else echo "no GPU renderer
 ( while sleep 120; do upload_log; done ) &
 
 T=/work/repo/animation/tutorial
-python3 "$T/record_session.py" "$T/tutorial.json" /work/run
+python3 "$T/record_session.py" "$T/${SCRIPT:-tutorial.json}" /work/run
 # The frames are too large for one presigned upload (S3 caps a PUT at 5 GB), so
 # the job keeps a clean cut at high quality and its timeline: compose.py can burn
 # new captions onto it without the frames.

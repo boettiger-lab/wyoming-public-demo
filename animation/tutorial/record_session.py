@@ -68,6 +68,16 @@ INIT_JS = r"""
     if (now > rNow) { vNow += (now - rNow) * window.__timeRate + (window.__timeJump || 0); window.__timeJump = 0; rNow = now; }
     cb(vNow);
   });
+  // The STAC imagery layer, so an imagery_follow take can step its dates with
+  // the layer's own setTime: GLEN keeps no global for it, so this catches the
+  // first object given a 'searched' property that also has setTime.
+  Object.defineProperty(Object.prototype, 'searched', {
+    configurable: true,
+    set(v) {
+      if (this && typeof this.setTime === 'function' && this.api && this.collection && !window.__imagery) window.__imagery = this;
+      Object.defineProperty(this, 'searched', { value: v, writable: true, configurable: true, enumerable: true });
+    },
+  });
   // A drawn pointer, since headless Chrome shows none.
   const draw = () => {
     if (document.getElementById('demo-cursor')) return;
@@ -468,6 +478,36 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def follow_imagery(self, cfg):
+        """Keep the imagery layer's month in step with the seasonal clock.
+
+        cfg is {"year": 2019}. Each time the clock enters a new month the layer
+        is set to that month of the year given, with its own setTime. The
+        recorder moves the camera with jumpTo on every frame, so the layer's
+        search on moveend waits until a flight ends; the view is searched again
+        every REFRESH seconds as it would be after a pause. Each month's mark
+        logs the scenes drawn and the imagery layers on the map, which shows
+        whether the last month's scenes were dropped."""
+        year, every = cfg["year"], cfg.get("refresh", 2)
+        last = None
+        while True:
+            shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
+                .map(e => e.textContent.trim()).find(Boolean) || ''""")
+            try:
+                month = time.strptime(f"{shown} 2001", "%d %b %Y").tm_mon
+            except ValueError:
+                month = None
+            state = await self.page.evaluate("""([d, go]) => { const i = window.__imagery; if (!i) return null;
+                if (d) i.setTime({date: d}); else if (go) i.refresh();
+                const m = window.__demoMap;
+                return {scenes: i.scenes.length, window: i.window,
+                        layers: m.getStyle().layers.filter(l => l.id.startsWith('layer-imagery-')).length}; }""",
+                [f"{year}-{month:02d}" if month and month != last else None, True])
+            if month and month != last:
+                self.mark("imagery", clock=shown, month=f"{year}-{month:02d}", **(state or {"hooked": False}))
+                last = month
+            await asyncio.sleep(every)
+
 
 async def main(script, out):
     cfg = json.loads(Path(script).read_text())
@@ -509,11 +549,14 @@ async def main(script, out):
         await asyncio.sleep(cfg.get("settle", 3))
         await s.start_screencast()
         s.mark("start")
+        follow = asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow") else None
         try:
             for st in cfg["steps"]:
                 await getattr(s, f"do_{st['do']}")(st)
         finally:
             # Keep what was recorded, even if a step failed.
+            if follow:
+                follow.cancel()
             s.mark("stop")
             await s.stop_screencast()
             await browser.close()
