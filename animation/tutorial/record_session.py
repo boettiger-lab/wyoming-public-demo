@@ -508,6 +508,16 @@ class Session:
                 };
                 return base; }""", cfg["render"])
             self.mark("imagery:render", assets=cfg["render"]["assets"], expression=cfg["render"].get("expression"))
+        if cfg.get("hillshade") is not None:
+            # Shading from the app's terrain, drawn just above the imagery, so a
+            # flat-coloured overlay still shows the relief. A test take only.
+            await self.page.wait_for_function("!!window.__imagery && !!window.__demoMap.getSource('terrain-dem')", timeout=120000)
+            placed = await self.page.evaluate("""paint => { const m = window.__demoMap, i = window.__imagery;
+                const ids = m.getStyle().layers.map(l => l.id), k = ids.indexOf(i.anchorId);
+                const before = k >= 0 && k + 1 < ids.length ? ids[k + 1] : undefined;
+                m.addLayer({ id: 'recorder-hillshade', type: 'hillshade', source: 'terrain-dem', paint }, before);
+                return before || 'top'; }""", cfg["hillshade"])
+            self.mark("imagery:hillshade", before=placed)
         while True:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")

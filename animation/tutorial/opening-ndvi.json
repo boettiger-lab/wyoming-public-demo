@@ -1,5 +1,5 @@
 {
- "title": "Opening of the Wyoming tutorial over Sentinel-2 NDVI with a warmed tile cache",
+ "title": "Opening of the Wyoming tutorial over Sentinel-2 NDVI with clouds clear and hill shading",
  "url": "https://wyoming-public-demo.nrp-nautilus.io/",
  "size": [
   1920,
@@ -80,8 +80,20 @@
     "nir",
     "scl"
    ],
-   "expression": "where(scl==11,-1,where(scl==9,-1,where(scl==8,-1,(nir-red)/(nir+red))))",
+   "expression": "where(scl==11,-1,where((scl==3)|(scl==8)|(scl==9)|(scl==10),-3,(nir-red)/(nir+red)))",
    "colormap": [
+    [
+     [
+      -4,
+      -2
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
     [
      [
       -2,
@@ -203,6 +215,13 @@
      ]
     ]
    ]
+  },
+  "hillshade": {
+   "hillshade-exaggeration": 0.6,
+   "hillshade-shadow-color": "rgba(40,30,20,0.55)",
+   "hillshade-highlight-color": "rgba(255,255,255,0.25)",
+   "hillshade-accent-color": "rgba(0,0,0,0)",
+   "hillshade-illumination-direction": 315
   }
  },
  "steps": [
@@ -440,8 +459,9 @@
  "glen": "c625df07051a938213d9d6bd72902330f0017f1c",
  "imagery_settings": {
   "prefer": "date",
-  "max_items": 96,
-  "min_zoom": 7
+  "max_items": 128,
+  "min_zoom": 7,
+  "max_cloud": 40
  },
  "warm": {
   "hits": 3,
