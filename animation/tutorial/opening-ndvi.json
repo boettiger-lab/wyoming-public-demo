@@ -1,5 +1,5 @@
 {
- "title": "Opening of the Wyoming tutorial over Sentinel-2 NDVI",
+ "title": "Opening of the Wyoming tutorial over Sentinel-2 NDVI with a warmed tile cache",
  "url": "https://wyoming-public-demo.nrp-nautilus.io/",
  "size": [
   1920,
@@ -75,13 +75,134 @@
  "imagery_follow": {
   "year": 2019,
   "render": {
-   "expression": "(nir-red)/(nir+red)",
    "assets": [
     "red",
-    "nir"
+    "nir",
+    "scl"
    ],
-   "rescale": "0,0.8",
-   "colormap_name": "rdylgn"
+   "expression": "where(scl==11,-1,where(scl==9,-1,where(scl==8,-1,(nir-red)/(nir+red))))",
+   "colormap": [
+    [
+     [
+      -2,
+      -0.5
+     ],
+     [
+      245,
+      245,
+      245,
+      255
+     ]
+    ],
+    [
+     [
+      -0.5,
+      0.05
+     ],
+     [
+      150,
+      160,
+      170,
+      255
+     ]
+    ],
+    [
+     [
+      0.05,
+      0.15
+     ],
+     [
+      190,
+      165,
+      125,
+      255
+     ]
+    ],
+    [
+     [
+      0.15,
+      0.22
+     ],
+     [
+      205,
+      182,
+      138,
+      255
+     ]
+    ],
+    [
+     [
+      0.22,
+      0.28
+     ],
+     [
+      210,
+      198,
+      145,
+      255
+     ]
+    ],
+    [
+     [
+      0.28,
+      0.34
+     ],
+     [
+      185,
+      195,
+      110,
+      255
+     ]
+    ],
+    [
+     [
+      0.34,
+      0.42
+     ],
+     [
+      135,
+      175,
+      75,
+      255
+     ]
+    ],
+    [
+     [
+      0.42,
+      0.52
+     ],
+     [
+      80,
+      150,
+      50,
+      255
+     ]
+    ],
+    [
+     [
+      0.52,
+      0.62
+     ],
+     [
+      45,
+      120,
+      38,
+      255
+     ]
+    ],
+    [
+     [
+      0.62,
+      2
+     ],
+     [
+      25,
+      90,
+      28,
+      255
+     ]
+    ]
+   ]
   }
  },
  "steps": [
@@ -321,5 +442,9 @@
   "prefer": "date",
   "max_items": 96,
   "min_zoom": 7
+ },
+ "warm": {
+  "hits": 3,
+  "workers": 12
  }
 }

@@ -498,7 +498,8 @@ class Session:
             await self.page.wait_for_function("!!window.__imagery", timeout=120000)
             await self.page.evaluate("""r => { const i = window.__imagery;
                 const base = i.tileUrl('https://example.com/x.tif').split('/cog/')[0];
-                const q = new URLSearchParams({expression: r.expression, asset_as_band: 'true', rescale: r.rescale, colormap_name: r.colormap_name});
+                const q = new URLSearchParams({asset_as_band: 'true'});
+                for (const [k, v] of Object.entries(r)) if (k !== 'assets') q.set(k, typeof v === 'string' ? v : JSON.stringify(v));
                 for (const a of r.assets) q.append('assets', a);
                 i.tileUrl = (href) => {
                     const id = href.split('/').slice(-2, -1)[0];
@@ -506,7 +507,7 @@ class Session:
                     return `${base}/stac/tiles/WebMercatorQuad/{z}/{x}/{y}.png?url=${encodeURIComponent(item)}&${q}`;
                 };
                 return base; }""", cfg["render"])
-            self.mark("imagery:render", **cfg["render"])
+            self.mark("imagery:render", assets=cfg["render"]["assets"], expression=cfg["render"].get("expression"))
         while True:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
@@ -524,6 +525,32 @@ class Session:
                 self.mark("imagery", clock=shown, month=f"{year}-{month:02d}", **(state or {"hooked": False}))
                 last = month
             await asyncio.sleep(every)
+
+
+def warm(urls, hits=3, workers=12):
+    """Request each URL until the cache in front of TiTiler answers HIT, at most
+    HITS + 1 times; then once more each, again for any that missed (an early
+    tile may have left the cache while later ones were warmed)."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    t0 = time.time()
+
+    def one(u, tries):
+        for _ in range(tries):
+            try:
+                with urllib.request.urlopen(u, timeout=120) as r:
+                    r.read()
+                    if r.headers.get("x-cache-status", "").upper() == "HIT":
+                        return "hit"
+            except Exception:
+                return "error"
+        return "miss"
+
+    with ThreadPoolExecutor(workers) as ex:
+        first = list(ex.map(lambda u: one(u, hits + 1), urls))
+        again = list(ex.map(lambda u: one(u, hits + 1), urls))
+    return {"hit": again.count("hit"), "miss": again.count("miss"), "error": again.count("error"),
+            "first_pass_hit": first.count("hit"), "minutes": round((time.time() - t0) / 60, 1)}
 
 
 async def main(script, out):
@@ -567,18 +594,42 @@ async def main(script, out):
             page_html = re.sub(r"glen@[\w.]+", f"glen@{cfg['glen']}",
                                (Path(script).parent / cfg.get("index_html", "../../index.html")).read_text())
             await page.route(cfg["url"], lambda r: r.fulfill(body=page_html, content_type="text/html"))
-        await page.goto(cfg["url"], wait_until="load")
-        # Animated layers keep loading data, so map.loaded() may never settle.
-        await page.wait_for_function("!!window.__demoMap", timeout=300000)
-        await page.wait_for_function("!document.querySelector('.glen-boot, .glen-boot-bar')", timeout=300000)
-        await page.wait_for_function(SEND_IDLE, timeout=300000)
-        print("WebGL renderer:", await page.evaluate("""(() => { const g = document.createElement('canvas').getContext('webgl');
-            const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()"""))
-        await asyncio.sleep(3)
-        # Steps before recording: put the app in its opening state.
-        for st in cfg.get("setup", []):
-            await getattr(s, f"do_{st['do']}")(st)
-        await asyncio.sleep(cfg.get("settle", 3))
+        async def boot():
+            await page.goto(cfg["url"], wait_until="load")
+            # Animated layers keep loading data, so map.loaded() may never settle.
+            await page.wait_for_function("!!window.__demoMap", timeout=300000)
+            await page.wait_for_function("!document.querySelector('.glen-boot, .glen-boot-bar')", timeout=300000)
+            await page.wait_for_function(SEND_IDLE, timeout=300000)
+            print("WebGL renderer:", await page.evaluate("""(() => { const g = document.createElement('canvas').getContext('webgl');
+                const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })()"""))
+            await asyncio.sleep(3)
+            # Steps before recording: put the app in its opening state.
+            for st in cfg.get("setup", []):
+                await getattr(s, f"do_{st['do']}")(st)
+            await asyncio.sleep(cfg.get("settle", 3))
+
+        await boot()
+        if cfg.get("warm"):
+            # A rehearsal of the steps, unrecorded, that notes every tile the
+            # page asks TiTiler for; then each is requested until the cache in
+            # front of TiTiler holds it, and the page starts again to record.
+            host = cfg["warm"].get("host", "titiler.nrp-nautilus.io")
+            tiles = []
+            note = lambda r: tiles.append(r.url) if host in r.url and "/tiles/" in r.url else None
+            page.on("request", note)
+            s.mark("rehearse")
+            follow = asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow") else None
+            for st in cfg["steps"]:
+                await getattr(s, f"do_{st['do']}")(st)
+            if follow:
+                follow.cancel()
+            urls = list(dict.fromkeys(tiles))
+            s.mark("warm", tiles=len(urls))
+            stats = await asyncio.to_thread(warm, urls, cfg["warm"].get("hits", 3), cfg["warm"].get("workers", 12))
+            s.mark("warmed", **stats)
+            page.remove_listener("request", note)
+            s.events = []  # the take keeps only the recording's marks; the log has these
+            await boot()
         await s.start_screencast()
         s.mark("start")
         follow = asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow") else None
