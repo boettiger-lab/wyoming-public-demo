@@ -21,6 +21,7 @@ A GPU node passes its browser flags in RECORD_CHROME, as for record.py.
 import asyncio
 import base64
 import calendar
+import datetime
 import json
 import math
 import os
@@ -489,9 +490,17 @@ class Session:
         apart from the date window. Each month gets its own raster source,
         drawn above the last, which is removed a few seconds later once the new
         one has drawn. Hill shading from the app's terrain goes above the
-        mosaic. A test take only."""
+        mosaic. A test take only.
+
+        With "step_days" the frame changes every STEP days of the clock
+        instead of each month, and draws a window of "window_days" (default
+        30) centred on that day. With "keep_previous" the frame before stays
+        under the new one, so where the new window has no clear scene the map
+        shows the last clear view instead of the basemap."""
         from urllib.parse import urlencode
         year, last, n = cfg["year"], None, 0
+        step, window = cfg.get("step_days"), cfg.get("window_days", 30)
+        lag = 2 if cfg.get("keep_previous") else 1
         await self.page.wait_for_function("!!window.__demoMap && !!window.__demoMap.getSource('terrain-dem')", timeout=120000)
         before = await self.page.evaluate("""hs => { const m = window.__demoMap;
             const first = m.getStyle().layers.map(l => l.id).find(id => id.startsWith('layer-'));
@@ -502,21 +511,30 @@ class Session:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
             try:
-                month = time.strptime(f"{shown} 2001", "%d %b %Y").tm_mon
+                t = time.strptime(f"{shown} {year}", "%d %b %Y")
+                month = t.tm_mon
             except ValueError:
-                month = None
-            if month and month != last:
-                days = calendar.monthrange(year, month)[1]
-                dt = f"{year}-{month:02d}-01T00:00:00Z/{year}-{month:02d}-{days:02d}T23:59:59Z"
+                t = month = None
+            key = month if not step or not t else (t.tm_yday - 1) // step
+            if t and key != last:
+                if step:
+                    mid = datetime.date(year, 1, 1) + datetime.timedelta(days=key * step + step // 2)
+                    a, b = mid - datetime.timedelta(days=window // 2), mid + datetime.timedelta(days=window - window // 2 - 1)
+                    dt = f"{a}T00:00:00Z/{b}T23:59:59Z"
+                    label = str(mid)
+                else:
+                    days = calendar.monthrange(year, month)[1]
+                    dt = f"{year}-{month:02d}-01T00:00:00Z/{year}-{month:02d}-{days:02d}T23:59:59Z"
+                    label = f"{year}-{month:02d}"
                 tiles = f"{cfg['url']}/{{z}}/{{x}}/{{y}}.png?" + urlencode([("datetime", dt)] + [tuple(x) for x in cfg["params"]])
                 n += 1
                 await self.page.evaluate("""([id, tiles, minzoom, before, old]) => { const m = window.__demoMap;
                     m.addSource(id, { type: 'raster', tiles: [tiles], tileSize: 256, minzoom });
                     m.addLayer({ id, type: 'raster', source: id, minzoom, paint: { 'raster-fade-duration': 300 } }, before);
                     if (old) setTimeout(() => { if (m.getLayer(old)) m.removeLayer(old); if (m.getSource(old)) m.removeSource(old); }, 6000); }""",
-                    [f"recorder-mosaic-{n}", tiles, cfg.get("minzoom", 7), before, f"recorder-mosaic-{n - 1}" if n > 1 else None])
-                self.mark("mosaic", clock=shown, month=f"{year}-{month:02d}")
-                last = month
+                    [f"recorder-mosaic-{n}", tiles, cfg.get("minzoom", 7), before, f"recorder-mosaic-{n - lag}" if n > lag else None])
+                self.mark("mosaic", clock=shown, frame=label, window=dt)
+                last = key
             await asyncio.sleep(1)
 
     async def follow_imagery(self, cfg):
