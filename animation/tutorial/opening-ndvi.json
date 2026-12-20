@@ -459,9 +459,10 @@
  "glen": "c625df07051a938213d9d6bd72902330f0017f1c",
  "imagery_settings": {
   "prefer": "date",
-  "max_items": 128,
+  "max_items": 200,
   "min_zoom": 7,
-  "max_cloud": 40
+  "max_cloud": 40,
+  "search_limit": 400
  },
  "warm": {
   "hits": 3,
