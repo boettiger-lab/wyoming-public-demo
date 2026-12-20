@@ -20,6 +20,7 @@ A GPU node passes its browser flags in RECORD_CHROME, as for record.py.
 """
 import asyncio
 import base64
+import calendar
 import json
 import math
 import os
@@ -479,6 +480,45 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def follow_mosaic(self, cfg):
+        """Draw a server-side STAC mosaic for the clock's month, as a preview of
+        the imagery layer's mosaic mode (SchmidtDSE/glen#658).
+
+        cfg is {"year", "url", "params", "minzoom", "hillshade"}: URL is the
+        tile template up to {z}/{x}/{y}.png, and PARAMS are its query pairs
+        apart from the date window. Each month gets its own raster source,
+        drawn above the last, which is removed a few seconds later once the new
+        one has drawn. Hill shading from the app's terrain goes above the
+        mosaic. A test take only."""
+        from urllib.parse import urlencode
+        year, last, n = cfg["year"], None, 0
+        await self.page.wait_for_function("!!window.__demoMap && !!window.__demoMap.getSource('terrain-dem')", timeout=120000)
+        before = await self.page.evaluate("""hs => { const m = window.__demoMap;
+            const first = m.getStyle().layers.map(l => l.id).find(id => id.startsWith('layer-'));
+            if (hs) m.addLayer({ id: 'recorder-hillshade', type: 'hillshade', source: 'terrain-dem', paint: hs }, first);
+            return hs ? 'recorder-hillshade' : first; }""", cfg.get("hillshade"))
+        self.mark("mosaic:start", before=before)
+        while True:
+            shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
+                .map(e => e.textContent.trim()).find(Boolean) || ''""")
+            try:
+                month = time.strptime(f"{shown} 2001", "%d %b %Y").tm_mon
+            except ValueError:
+                month = None
+            if month and month != last:
+                days = calendar.monthrange(year, month)[1]
+                dt = f"{year}-{month:02d}-01T00:00:00Z/{year}-{month:02d}-{days:02d}T23:59:59Z"
+                tiles = f"{cfg['url']}/{{z}}/{{x}}/{{y}}.png?" + urlencode([("datetime", dt)] + [tuple(x) for x in cfg["params"]])
+                n += 1
+                await self.page.evaluate("""([id, tiles, minzoom, before, old]) => { const m = window.__demoMap;
+                    m.addSource(id, { type: 'raster', tiles: [tiles], tileSize: 256, minzoom });
+                    m.addLayer({ id, type: 'raster', source: id, minzoom, paint: { 'raster-fade-duration': 300 } }, before);
+                    if (old) setTimeout(() => { if (m.getLayer(old)) m.removeLayer(old); if (m.getSource(old)) m.removeSource(old); }, 6000); }""",
+                    [f"recorder-mosaic-{n}", tiles, cfg.get("minzoom", 7), before, f"recorder-mosaic-{n - 1}" if n > 1 else None])
+                self.mark("mosaic", clock=shown, month=f"{year}-{month:02d}")
+                last = month
+            await asyncio.sleep(1)
+
     async def follow_imagery(self, cfg):
         """Keep the imagery layer's month in step with the seasonal clock.
 
@@ -628,7 +668,8 @@ async def main(script, out):
             note = lambda r: tiles.append(r.url) if host in r.url and "/tiles/" in r.url else None
             page.on("request", note)
             s.mark("rehearse")
-            follow = asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow") else None
+            follow = (asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow")
+                      else asyncio.create_task(s.follow_mosaic(cfg["mosaic_follow"])) if cfg.get("mosaic_follow") else None)
             for st in cfg["steps"]:
                 await getattr(s, f"do_{st['do']}")(st)
             if follow:
@@ -642,7 +683,8 @@ async def main(script, out):
             await boot()
         await s.start_screencast()
         s.mark("start")
-        follow = asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow") else None
+        follow = (asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow")
+                      else asyncio.create_task(s.follow_mosaic(cfg["mosaic_follow"])) if cfg.get("mosaic_follow") else None)
         try:
             for st in cfg["steps"]:
                 await getattr(s, f"do_{st['do']}")(st)
