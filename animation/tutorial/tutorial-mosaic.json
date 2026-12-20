@@ -1,0 +1,843 @@
+{
+  "title": "GLEN tutorial with the Wyoming migrations app",
+  "url": "https://wyoming-public-demo.nrp-nautilus.io/",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers_input": "../../layers-input.json",
+  "layers_input_patch": {
+    "ungulate-routes-wy-timed-geojson": {
+      "default_filter": [
+        "==",
+        [
+          "get",
+          "herd"
+        ],
+        "RedDesertRoutesVer12019update"
+      ]
+    }
+  },
+  "setup": [
+    {
+      "do": "click",
+      "sel": ".sidebar-tab[data-tab=layers]"
+    },
+    {
+      "do": "click",
+      "sel": ".basemap-btn[data-basemap=satellite]"
+    },
+    {
+      "do": "click",
+      "sel": "#globe-btn"
+    },
+    {
+      "do": "toggle",
+      "match": "ungulate-routes-pmtiles",
+      "on": false
+    },
+    {
+      "do": "toggle",
+      "match": "ungulate-routes-wy-timed",
+      "on": true
+    },
+    {
+      "do": "jump",
+      "camera": {
+        "center": [
+          -100,
+          32
+        ],
+        "zoom": 1.3,
+        "pitch": 0,
+        "bearing": 0
+      }
+    },
+    {
+      "do": "sidebar",
+      "show": false
+    },
+    {
+      "do": "wait",
+      "s": 4
+    },
+    {
+      "do": "clock",
+      "date": "01-16"
+    }
+  ],
+  "settle": 2,
+  "steps": [
+    {
+      "do": "mark",
+      "name": "opening"
+    },
+    {
+      "do": "fly",
+      "name": "fly-in",
+      "s": 16,
+      "slow": 6,
+      "keys": [
+        {
+          "center": [
+            -100,
+            32
+          ],
+          "zoom": 1.3,
+          "pitch": 0,
+          "bearing": 0
+        },
+        {
+          "center": [
+            -106,
+            38.5
+          ],
+          "zoom": 3.2,
+          "pitch": 15,
+          "bearing": -8
+        },
+        {
+          "center": [
+            -108.6,
+            41.5
+          ],
+          "zoom": 6.4,
+          "pitch": 40,
+          "bearing": -20
+        },
+        {
+          "center": [
+            -108.95,
+            41.88
+          ],
+          "zoom": 8.4,
+          "pitch": 45,
+          "bearing": -35
+        }
+      ],
+      "anim": 1.25
+    },
+    {
+      "do": "mark",
+      "name": "winter"
+    },
+    {
+      "do": "fly",
+      "name": "winter",
+      "s": 9,
+      "slow": 1,
+      "keys": [
+        null,
+        {
+          "center": [
+            -109.0,
+            41.95
+          ],
+          "zoom": 8.7,
+          "pitch": 45,
+          "bearing": -35
+        }
+      ],
+      "anim": 1.25
+    },
+    {
+      "do": "mark",
+      "name": "follow"
+    },
+    {
+      "do": "fly",
+      "name": "follow",
+      "s": 26,
+      "slow": 8,
+      "anim": 0.44,
+      "keys": [
+        null,
+        {
+          "center": [
+            -109.06,
+            42.1
+          ],
+          "zoom": 8.8,
+          "pitch": 45,
+          "bearing": -35
+        },
+        {
+          "center": [
+            -109.22,
+            42.42
+          ],
+          "zoom": 8.8,
+          "pitch": 45,
+          "bearing": -36
+        },
+        {
+          "center": [
+            -109.44,
+            42.66
+          ],
+          "zoom": 8.8,
+          "pitch": 45,
+          "bearing": -38
+        },
+        {
+          "center": [
+            -109.63,
+            42.81
+          ],
+          "zoom": 8.9,
+          "pitch": 45,
+          "bearing": -38
+        },
+        {
+          "center": [
+            -109.83,
+            42.96
+          ],
+          "zoom": 9.0,
+          "pitch": 45,
+          "bearing": -36
+        },
+        {
+          "center": [
+            -110.05,
+            43.05
+          ],
+          "zoom": 9.1,
+          "pitch": 45,
+          "bearing": -30
+        },
+        {
+          "center": [
+            -110.25,
+            43.1
+          ],
+          "zoom": 9.2,
+          "pitch": 45,
+          "bearing": -25
+        }
+      ]
+    },
+    {
+      "do": "mark",
+      "name": "tetons"
+    },
+    {
+      "do": "fly",
+      "name": "tetons",
+      "s": 14,
+      "slow": 6,
+      "anim": 0.44,
+      "keys": [
+        null,
+        {
+          "center": [
+            -110.55,
+            43.45
+          ],
+          "zoom": 10.6,
+          "pitch": 60,
+          "bearing": -70
+        },
+        {
+          "center": [
+            -110.68,
+            43.62
+          ],
+          "zoom": 11.4,
+          "pitch": 60,
+          "bearing": -78
+        },
+        {
+          "center": [
+            -110.76,
+            43.68
+          ],
+          "zoom": 11.7,
+          "pitch": 60,
+          "bearing": -86
+        }
+      ]
+    },
+    {
+      "do": "wait",
+      "s": 1.5
+    },
+    {
+      "do": "mark",
+      "name": "overview"
+    },
+    {
+      "do": "fly",
+      "name": "overview",
+      "s": 10,
+      "slow": 3,
+      "keys": [
+        null,
+        {
+          "center": [
+            -110.2,
+            43.3
+          ],
+          "zoom": 9.0,
+          "pitch": 45,
+          "bearing": -15
+        },
+        {
+          "center": [
+            -109.45,
+            42.5
+          ],
+          "zoom": 7.8,
+          "pitch": 0,
+          "bearing": 0
+        }
+      ],
+      "anim": 1.25
+    },
+    {
+      "do": "mark",
+      "name": "autumn"
+    },
+    {
+      "do": "clock",
+      "date": "09-28"
+    },
+    {
+      "do": "wait",
+      "s": 12.5
+    },
+    {
+      "do": "mark",
+      "name": "sidebar"
+    },
+    {
+      "do": "mosaic_stop",
+      "s": 1.5
+    },
+    {
+      "do": "sidebar",
+      "show": true
+    },
+    {
+      "do": "wait",
+      "s": 2
+    },
+    {
+      "do": "mark",
+      "name": "info"
+    },
+    {
+      "do": "info",
+      "match": "ungulate-routes-wy-timed"
+    },
+    {
+      "do": "wait",
+      "s": 8
+    },
+    {
+      "do": "info",
+      "match": "ungulate-routes-wy-timed"
+    },
+    {
+      "do": "mark",
+      "name": "raster"
+    },
+    {
+      "do": "toggle",
+      "match": "rap-arte",
+      "on": true
+    },
+    {
+      "do": "wait",
+      "s": 4
+    },
+    {
+      "do": "toggle",
+      "match": "rap-arte",
+      "on": false
+    },
+    {
+      "do": "mark",
+      "name": "vector"
+    },
+    {
+      "do": "toggle",
+      "match": "mule-deer-seasonal",
+      "on": true
+    },
+    {
+      "do": "wait",
+      "s": 4
+    },
+    {
+      "do": "toggle",
+      "match": "mule-deer-seasonal",
+      "on": false
+    },
+    {
+      "do": "mark",
+      "name": "ownership"
+    },
+    {
+      "do": "toggle",
+      "match": "surface-management-agency",
+      "on": true
+    },
+    {
+      "do": "wait",
+      "s": 5
+    },
+    {
+      "do": "toggle",
+      "match": "surface-management-agency",
+      "on": false
+    },
+    {
+      "do": "mark",
+      "name": "nlcd"
+    },
+    {
+      "do": "toggle",
+      "match": "nlcd",
+      "on": true
+    },
+    {
+      "do": "wait",
+      "s": 1.5
+    },
+    {
+      "do": "wheel",
+      "at": [
+        -109.875,
+        42.872
+      ],
+      "zoom": 9.6,
+      "s": 6
+    },
+    {
+      "do": "version",
+      "match": "nlcd",
+      "label": "1985"
+    },
+    {
+      "do": "wait",
+      "s": 4
+    },
+    {
+      "do": "version",
+      "match": "nlcd",
+      "label": "2025"
+    },
+    {
+      "do": "wait",
+      "s": 4
+    },
+    {
+      "do": "version",
+      "match": "nlcd",
+      "label": "1985"
+    },
+    {
+      "do": "wait",
+      "s": 2
+    },
+    {
+      "do": "version",
+      "match": "nlcd",
+      "label": "2025"
+    },
+    {
+      "do": "wait",
+      "s": 2
+    },
+    {
+      "do": "toggle",
+      "match": "nlcd",
+      "on": false
+    },
+    {
+      "do": "mark",
+      "name": "urban"
+    },
+    {
+      "do": "ask",
+      "name": "urban",
+      "text": "Map the H3 cells in Sublette County whose dominant Annual NLCD class was developed (classes 21 to 24) in 2025 but not in 1985. Show only those cells as a hex layer in the ylorrd palette, and tell me how much area they cover."
+    },
+    {
+      "do": "read",
+      "s": 8,
+      "hold": 2,
+      "hold_end": 3
+    },
+    {
+      "do": "mark",
+      "name": "hexgrid"
+    },
+    {
+      "do": "tab",
+      "tab": "layers"
+    },
+    {
+      "do": "click",
+      "sel": "#h3-toggle"
+    },
+    {
+      "do": "paint",
+      "layer": "h3-grid-outline",
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 1.4,
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "do": "paint",
+      "layer": "h3-grid-fill",
+      "paint": {
+        "fill-opacity": 0
+      }
+    },
+    {
+      "do": "wait",
+      "s": 1.5
+    },
+    {
+      "do": "fly",
+      "name": "to-pinedale",
+      "s": 5,
+      "slow": 2,
+      "keys": [
+        null,
+        {
+          "center": [
+            -109.875,
+            42.872
+          ],
+          "zoom": 11.0,
+          "pitch": 0,
+          "bearing": 0
+        }
+      ]
+    },
+    {
+      "do": "wheel",
+      "at": [
+        -109.875,
+        42.872
+      ],
+      "zoom": 14.8,
+      "s": 16
+    },
+    {
+      "do": "wait",
+      "s": 3
+    },
+    {
+      "do": "mark",
+      "name": "houses"
+    },
+    {
+      "do": "toggle",
+      "match": "hex-",
+      "on": false
+    },
+    {
+      "do": "wait",
+      "s": 5
+    },
+    {
+      "do": "mark",
+      "name": "back-out"
+    },
+    {
+      "do": "fly",
+      "name": "back-out",
+      "s": 8,
+      "slow": 2,
+      "keys": [
+        null,
+        {
+          "center": [
+            -109.7,
+            42.75
+          ],
+          "zoom": 10.5,
+          "pitch": 0,
+          "bearing": 0
+        },
+        {
+          "center": [
+            -109.45,
+            42.5
+          ],
+          "zoom": 7.8,
+          "pitch": 0,
+          "bearing": 0
+        }
+      ]
+    },
+    {
+      "do": "click",
+      "sel": "#h3-toggle"
+    },
+    {
+      "do": "mark",
+      "name": "routes"
+    },
+    {
+      "do": "ask",
+      "name": "routes",
+      "text": "Hide the animated migrations and show the Red Desert to Hoback herd's seasonal migration routes instead, as bright yellow lines."
+    },
+    {
+      "do": "read",
+      "s": 3,
+      "hold": 1,
+      "hold_end": 2
+    },
+    {
+      "do": "mark",
+      "name": "corridor"
+    },
+    {
+      "do": "ask",
+      "name": "corridor",
+      "text": "How much of that newly developed land lies in this herd's migration corridor, the H3 resolution 8 cells its routes cross? Map only the corridor cells that gained developed land, coloured by how much they gained, in the ylorrd palette."
+    },
+    {
+      "do": "read",
+      "s": 8,
+      "hold": 2,
+      "hold_end": 3
+    },
+    {
+      "do": "mark",
+      "name": "unroute"
+    },
+    {
+      "do": "toggle",
+      "match": "ungulate-routes-pmtiles",
+      "on": false
+    },
+    {
+      "do": "wait",
+      "s": 1
+    },
+    {
+      "do": "sidebar",
+      "show": false
+    },
+    {
+      "do": "mark",
+      "name": "story"
+    },
+    {
+      "do": "fly",
+      "name": "story",
+      "s": 20,
+      "slow": 3,
+      "keys": [
+        null,
+        {
+          "center": [
+            -109.6,
+            42.55
+          ],
+          "zoom": 9.0,
+          "pitch": 45,
+          "bearing": 0
+        },
+        {
+          "center": [
+            -109.8,
+            42.78
+          ],
+          "zoom": 10.6,
+          "pitch": 58,
+          "bearing": 15
+        },
+        {
+          "center": [
+            -109.88,
+            42.84
+          ],
+          "zoom": 11.4,
+          "pitch": 62,
+          "bearing": 25
+        },
+        {
+          "center": [
+            -109.9,
+            42.86
+          ],
+          "zoom": 11.6,
+          "pitch": 64,
+          "bearing": 40
+        }
+      ]
+    },
+    {
+      "do": "wait",
+      "s": 2
+    },
+    {
+      "do": "mark",
+      "name": "unfilter"
+    },
+    {
+      "do": "sidebar",
+      "show": true
+    },
+    {
+      "do": "ask",
+      "name": "unfilter",
+      "text": "Without moving the map, hide the hex layers, then show the animated migrations again with no herd filter, so every herd and species migrates."
+    },
+    {
+      "do": "read",
+      "s": 3,
+      "hold": 1,
+      "hold_end": 2
+    },
+    {
+      "do": "mark",
+      "name": "outro"
+    },
+    {
+      "do": "click",
+      "sel": "#legend-toggle",
+      "optional": true
+    },
+    {
+      "do": "clock",
+      "date": "04-12"
+    },
+    {
+      "do": "sidebar",
+      "show": false
+    },
+    {
+      "do": "mark",
+      "name": "fly-out"
+    },
+    {
+      "do": "fly",
+      "name": "fly-out",
+      "s": 32,
+      "slow": 4,
+      "anim": 0.56,
+      "keys": [
+        {
+          "center": [
+            -109.9,
+            42.86
+          ],
+          "zoom": 11.6,
+          "pitch": 64,
+          "bearing": 40
+        },
+        {
+          "center": [
+            -109.75,
+            42.9
+          ],
+          "zoom": 10.0,
+          "pitch": 60,
+          "bearing": 30
+        },
+        {
+          "center": [
+            -109.5,
+            43.0
+          ],
+          "zoom": 8.6,
+          "pitch": 52,
+          "bearing": 20
+        },
+        {
+          "center": [
+            -108.9,
+            43.0
+          ],
+          "zoom": 7.2,
+          "pitch": 38,
+          "bearing": 8
+        },
+        {
+          "center": [
+            -107.8,
+            43.0
+          ],
+          "zoom": 6.1,
+          "pitch": 20,
+          "bearing": 0
+        }
+      ]
+    },
+    {
+      "do": "mark",
+      "name": "end"
+    },
+    {
+      "do": "wait",
+      "s": 6
+    },
+    {
+      "do": "mark",
+      "name": "close"
+    }
+  ],
+  "glen": "c625df07051a938213d9d6bd72902330f0017f1c",
+  "warm": {
+    "hits": 1,
+    "workers": 12,
+    "host": "titiler-stac.nrp-nautilus.io",
+    "until": "sidebar"
+  },
+  "mosaic_follow": {
+    "year": 2019,
+    "minzoom": 7,
+    "url": "https://titiler-stac.nrp-nautilus.io/collections/sentinel-2-l2a/tiles/WebMercatorQuad",
+    "params": [
+      [
+        "filter",
+        "eo:cloud_cover<40"
+      ],
+      [
+        "assets",
+        "red"
+      ],
+      [
+        "assets",
+        "nir"
+      ],
+      [
+        "assets",
+        "scl"
+      ],
+      [
+        "expression",
+        "where(b3==11,-1,(b2-b1)/(b2+b1));where(b3==3,1,where(b3==7,1,where(b3==8,1,where(b3==9,1,where(b3==10,1,0)))))"
+      ],
+      [
+        "pixel_selection",
+        "lastbandlow"
+      ],
+      [
+        "colormap",
+        "[[[-2, -0.5], [245, 245, 245, 255]], [[-0.5, 0.05], [150, 160, 170, 255]], [[0.05, 0.15], [190, 165, 125, 255]], [[0.15, 0.22], [205, 182, 138, 255]], [[0.22, 0.28], [210, 198, 145, 255]], [[0.28, 0.34], [185, 195, 110, 255]], [[0.34, 0.42], [135, 175, 75, 255]], [[0.42, 0.52], [80, 150, 50, 255]], [[0.52, 0.62], [45, 120, 38, 255]], [[0.62, 2], [25, 90, 28, 255]]]"
+      ]
+    ],
+    "hillshade": {
+      "hillshade-exaggeration": 0.6,
+      "hillshade-shadow-color": "rgba(40,30,20,0.55)",
+      "hillshade-highlight-color": "rgba(255,255,255,0.25)",
+      "hillshade-accent-color": "rgba(0,0,0,0)",
+      "hillshade-illumination-direction": 315
+    },
+    "step_days": 7,
+    "window_days": 30,
+    "keep_previous": true
+  }
+}

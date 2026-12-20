@@ -481,6 +481,22 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def do_mosaic_stop(self, st):
+        """End the mosaic preview: its frames and hill shading fade out over
+        S seconds and are removed, and the follower stops adding frames."""
+        self.mosaic_stopped = True
+        fade = st.get("s", 1.5)
+        await self.page.evaluate("""ms => { const m = window.__demoMap;
+            const ids = m.getStyle().layers.map(l => l.id).filter(id => id.startsWith('recorder-mosaic-') || id === 'recorder-hillshade');
+            for (const id of ids) {
+                const t = { duration: ms, delay: 0 };
+                if (id === 'recorder-hillshade') { m.setPaintProperty(id, 'hillshade-exaggeration-transition', t); m.setPaintProperty(id, 'hillshade-exaggeration', 0); }
+                else { m.setPaintProperty(id, 'raster-opacity-transition', t); m.setPaintProperty(id, 'raster-opacity', 0); }
+            }
+            setTimeout(() => { for (const id of ids) { if (m.getLayer(id)) m.removeLayer(id);
+                if (id !== 'recorder-hillshade' && m.getSource(id)) m.removeSource(id); } }, ms + 200); }""", int(fade * 1000))
+        self.mark("mosaic:stop")
+
     async def follow_mosaic(self, cfg):
         """Draw a server-side STAC mosaic for the clock's month, as a preview of
         the imagery layer's mosaic mode (SchmidtDSE/glen#658).
@@ -539,7 +555,8 @@ class Session:
                 [fid, tiles, cfg.get("minzoom", 7), under, opacity])
             frames[key] = fid
 
-        while True:
+        self.mosaic_stopped = False
+        while not self.mosaic_stopped:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
             try:
@@ -718,7 +735,12 @@ async def main(script, out):
             s.mark("rehearse")
             follow = (asyncio.create_task(s.follow_imagery(cfg["imagery_follow"])) if cfg.get("imagery_follow")
                       else asyncio.create_task(s.follow_mosaic(cfg["mosaic_follow"])) if cfg.get("mosaic_follow") else None)
+            # With "until", the rehearsal stops at that mark: the steps after
+            # it ask no tiles of HOST, and some of them ask the chat agent.
+            until = cfg["warm"].get("until")
             for st in cfg["steps"]:
+                if until and st["do"] == "mark" and st["name"] == until:
+                    break
                 await getattr(s, f"do_{st['do']}")(st)
             if follow:
                 follow.cancel()
