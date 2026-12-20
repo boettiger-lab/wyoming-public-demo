@@ -496,7 +496,8 @@ class Session:
         instead of each month, and draws a window of "window_days" (default
         30) centred on that day. With "keep_previous" the frame before stays
         under the new one, so where the new window has no clear scene the map
-        shows the last clear view instead of the basemap."""
+        shows the last clear view instead of the basemap. The next "preload"
+        frames (default 2) load unseen ahead of the clock."""
         from urllib.parse import urlencode
         year, last, n = cfg["year"], None, 0
         step, window = cfg.get("step_days"), cfg.get("window_days", 30)
@@ -507,35 +508,64 @@ class Session:
             if (hs) m.addLayer({ id: 'recorder-hillshade', type: 'hillshade', source: 'terrain-dem', paint: hs }, first);
             return hs ? 'recorder-hillshade' : first; }""", cfg.get("hillshade"))
         self.mark("mosaic:start", before=before)
+        ahead = cfg.get("preload", 2)
+
+        def window_of(key):
+            if step:
+                mid = datetime.date(year, 1, 1) + datetime.timedelta(days=key * step + step // 2)
+                a, b = mid - datetime.timedelta(days=window // 2), mid + datetime.timedelta(days=window - window // 2 - 1)
+                return f"{a}T00:00:00Z/{b}T23:59:59Z", str(mid)
+            if not 1 <= key <= 12:
+                return None, None
+            days = calendar.monthrange(year, key)[1]
+            return f"{year}-{key:02d}-01T00:00:00Z/{year}-{key:02d}-{days:02d}T23:59:59Z", f"{year}-{key:02d}"
+
+        # Frames for the next PRELOAD steps are added at zero opacity under
+        # the one shown, so their tiles have loaded by the time the clock
+        # reaches them and the switch is only a change of opacity.
+        frames = {}
+
+        async def add(key, opacity, under):
+            dt, _ = window_of(key)
+            if dt is None or key in frames:
+                return
+            fid = f"recorder-mosaic-{key}"
+            tiles = f"{cfg['url']}/{{z}}/{{x}}/{{y}}.png?" + urlencode([("datetime", dt)] + [tuple(x) for x in cfg["params"]])
+            await self.page.evaluate("""([id, tiles, minzoom, before, opacity]) => { const m = window.__demoMap;
+                m.addSource(id, { type: 'raster', tiles: [tiles], tileSize: 256, minzoom });
+                m.addLayer({ id, type: 'raster', source: id, minzoom,
+                    paint: { 'raster-fade-duration': 0, 'raster-opacity': opacity,
+                             'raster-opacity-transition': { duration: 300, delay: 0 } } }, before); }""",
+                [fid, tiles, cfg.get("minzoom", 7), under, opacity])
+            frames[key] = fid
+
         while True:
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
             try:
                 t = time.strptime(f"{shown} {year}", "%d %b %Y")
-                month = t.tm_mon
             except ValueError:
-                t = month = None
-            key = month if not step or not t else (t.tm_yday - 1) // step
+                t = None
+            key = None if not t else (t.tm_mon if not step else (t.tm_yday - 1) // step)
             if t and key != last:
-                if step:
-                    mid = datetime.date(year, 1, 1) + datetime.timedelta(days=key * step + step // 2)
-                    a, b = mid - datetime.timedelta(days=window // 2), mid + datetime.timedelta(days=window - window // 2 - 1)
-                    dt = f"{a}T00:00:00Z/{b}T23:59:59Z"
-                    label = str(mid)
-                else:
-                    days = calendar.monthrange(year, month)[1]
-                    dt = f"{year}-{month:02d}-01T00:00:00Z/{year}-{month:02d}-{days:02d}T23:59:59Z"
-                    label = f"{year}-{month:02d}"
-                tiles = f"{cfg['url']}/{{z}}/{{x}}/{{y}}.png?" + urlencode([("datetime", dt)] + [tuple(x) for x in cfg["params"]])
-                n += 1
-                await self.page.evaluate("""([id, tiles, minzoom, before, old]) => { const m = window.__demoMap;
-                    m.addSource(id, { type: 'raster', tiles: [tiles], tileSize: 256, minzoom });
-                    m.addLayer({ id, type: 'raster', source: id, minzoom, paint: { 'raster-fade-duration': 300 } }, before);
-                    if (old) setTimeout(() => { if (m.getLayer(old)) m.removeLayer(old); if (m.getSource(old)) m.removeSource(old); }, 6000); }""",
-                    [f"recorder-mosaic-{n}", tiles, cfg.get("minzoom", 7), before, f"recorder-mosaic-{n - lag}" if n > lag else None])
-                self.mark("mosaic", clock=shown, frame=label, window=dt)
+                await add(key, 1, before)
+                fid = frames[key]
+                await self.page.evaluate("""([id, before]) => { const m = window.__demoMap;
+                    m.moveLayer(id, before); m.setPaintProperty(id, 'raster-opacity', 1); }""", [fid, before])
+                # Keep the frame just shown under the new one when asked;
+                # drop older ones, and preloads the clock skipped, a few
+                # seconds later.
+                keep = {key} | ({last} if lag == 2 and last is not None else set())
+                old = [k for k in frames if k < key and k not in keep]
+                for k in old:
+                    await self.page.evaluate("""id => { const m = window.__demoMap; setTimeout(() => {
+                        if (m.getLayer(id)) m.removeLayer(id); if (m.getSource(id)) m.removeSource(id); }, 6000); }""", frames.pop(k))
+                for k in range(key + 1, key + 1 + ahead):
+                    await add(k, 0, fid)
+                dt, label = window_of(key)
+                self.mark("mosaic", clock=shown, frame=label, window=dt, preloaded=sorted(k for k in frames if k > key))
                 last = key
-            await asyncio.sleep(1)
+            await asyncio.sleep(0.5)
 
     async def follow_imagery(self, cfg):
         """Keep the imagery layer's month in step with the seasonal clock.
