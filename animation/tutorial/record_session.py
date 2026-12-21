@@ -481,6 +481,26 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def do_credits(self, st):
+        """Fade in a full-screen card over the map: a heading and a table of
+        ROWS, each [name, source], with an optional NOTE line below."""
+        await self.page.evaluate("""([title, rows, note, ms]) => {
+            const esc = t => t.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+            const d = document.createElement('div');
+            d.id = 'recorder-credits';
+            d.style.cssText = `position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
+                background:rgba(10,22,14,0.94);color:#eef2ea;font-family:Inter,system-ui,sans-serif;opacity:0;transition:opacity ${ms}ms`;
+            d.innerHTML = `<div style="max-width:1300px;padding:40px 56px">
+                <div style="font-size:34px;font-weight:600;margin-bottom:28px">${esc(title)}</div>
+                <table style="border-collapse:collapse;font-size:21px;line-height:1.35">${rows.map(([a, b]) =>
+                    `<tr><td style="padding:7px 36px 7px 0;font-weight:600;vertical-align:top;white-space:nowrap">${esc(a)}</td>
+                     <td style="padding:7px 0;color:#c9d4c3">${esc(b)}</td></tr>`).join('')}</table>
+                ${note ? `<div style="margin-top:26px;font-size:17px;color:#9fb09a">${esc(note)}</div>` : ''}</div>`;
+            document.body.appendChild(d);
+            requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = 1; }));
+        }""", [st.get("title", "Data sources"), st["rows"], st.get("note", ""), int(st.get("fade", 1.2) * 1000)])
+        self.mark("credits")
+
     async def do_mosaic_pause(self, st):
         """Hold the mosaic to the frame shown: hidden frames and the frame
         kept under it are removed, and no frame loads ahead until

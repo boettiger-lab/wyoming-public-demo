@@ -806,6 +806,57 @@
       "s": 6
     },
     {
+      "do": "wait",
+      "s": 1
+    },
+    {
+      "do": "credits",
+      "title": "Data sources",
+      "rows": [
+        [
+          "Sentinel-2 Level-2A imagery",
+          "Contains modified Copernicus Sentinel data 2019 from ESA, read through Element 84 Earth Search on the AWS Registry of Open Data."
+        ],
+        [
+          "Ungulate migration routes",
+          "U.S. Geological Survey Fort Collins Science Center and partners. Kauffman et al., Ungulate Migrations of the Western United States, Volumes 1 to 6."
+        ],
+        [
+          "Sagebrush cover",
+          "Rangeland Analysis Platform. Allred et al., Numerical Terradynamic Simulation Group, University of Montana."
+        ],
+        [
+          "Mule deer seasonal range",
+          "Wyoming Game and Fish Department."
+        ],
+        [
+          "Surface management agency",
+          "U.S. Bureau of Land Management."
+        ],
+        [
+          "Annual NLCD land cover",
+          "U.S. Geological Survey and the Multi-Resolution Land Characteristics Consortium."
+        ],
+        [
+          "County boundaries",
+          "U.S. Census Bureau TIGER/Line 2024."
+        ],
+        [
+          "Satellite basemap",
+          "Esri World Imagery, with imagery from Maxar and Earthstar Geographics."
+        ],
+        [
+          "Terrain",
+          "MapTiler terrain."
+        ]
+      ],
+      "note": "The Boettiger Lab indexed these datasets to the H3 grid and serves them from the National Research Platform."
+    },
+    {
+      "do": "wait",
+      "s": 14
+    },
+    {
       "do": "mark",
       "name": "close"
     }
