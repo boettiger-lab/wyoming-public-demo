@@ -267,7 +267,8 @@
       "name": "overview"
     },
     {
-      "do": "mosaic_pause"
+      "do": "mosaic_pause",
+      "hillshade": true
     },
     {
       "do": "fly",

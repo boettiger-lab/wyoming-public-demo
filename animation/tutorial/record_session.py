@@ -489,9 +489,22 @@ class Session:
         self.mosaic_paused = True
         while self.mosaic_paused != "done":
             await asyncio.sleep(0.2)
+        if st.get("hillshade"):
+            # Hill shading is one more layer on the terrain: hidden too.
+            await self.page.evaluate("""() => { const m = window.__demoMap;
+                if (m.getLayer('recorder-hillshade')) m.setLayoutProperty('recorder-hillshade', 'visibility', 'none'); }""")
 
     async def do_mosaic_resume(self, st):
         self.mosaic_paused = False
+        # Hill shading hidden by mosaic_pause fades back in over a second.
+        await self.page.evaluate("""() => { const m = window.__demoMap; const id = 'recorder-hillshade';
+            if (!m.getLayer(id) || m.getLayoutProperty(id, 'visibility') !== 'none') return;
+            const ex = m.getPaintProperty(id, 'hillshade-exaggeration') ?? 0.5;
+            m.setPaintProperty(id, 'hillshade-exaggeration-transition', { duration: 0, delay: 0 });
+            m.setPaintProperty(id, 'hillshade-exaggeration', 0);
+            m.setLayoutProperty(id, 'visibility', 'visible');
+            requestAnimationFrame(() => { m.setPaintProperty(id, 'hillshade-exaggeration-transition', { duration: 1000, delay: 0 });
+                m.setPaintProperty(id, 'hillshade-exaggeration', ex); }); }""")
         self.mark("mosaic:resume")
 
     async def do_mosaic_preload(self, st):
