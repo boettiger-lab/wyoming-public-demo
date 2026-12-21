@@ -481,6 +481,13 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def do_mosaic_preload(self, st):
+        """Load the mosaic frames for the clock dates given ("MM-DD"), unseen,
+        before a clock jump reaches them."""
+        self.mosaic_preload.extend(st["dates"])
+        while self.mosaic_preload:
+            await asyncio.sleep(0.2)
+
     async def do_mosaic_stop(self, st):
         """End the mosaic preview: its frames and hill shading fade out over
         S seconds and are removed, and the follower stops adding frames."""
@@ -556,7 +563,13 @@ class Session:
             frames[key] = fid
 
         self.mosaic_stopped = False
+        self.mosaic_preload = []
         while not self.mosaic_stopped:
+            while self.mosaic_preload and last is not None:
+                d = time.strptime(f"{self.mosaic_preload.pop(0)} {year}", "%m-%d %Y")
+                k = d.tm_mon if not step else (d.tm_yday - 1) // step
+                await add(k, 0, frames[last])
+                self.mark("mosaic:preload", frame=window_of(k)[1])
             shown = await self.page.evaluate("""() => [...document.querySelectorAll('.anim-controls .anim-time')]
                 .map(e => e.textContent.trim()).find(Boolean) || ''""")
             try:

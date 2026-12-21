@@ -270,7 +270,7 @@
       "do": "fly",
       "name": "overview",
       "s": 10,
-      "slow": 3,
+      "slow": 6,
       "keys": [
         null,
         {
@@ -293,6 +293,21 @@
         }
       ],
       "anim": 1.25
+    },
+    {
+      "do": "mosaic_preload",
+      "dates": [
+        "09-28",
+        "10-05",
+        "10-12",
+        "10-19",
+        "10-26",
+        "11-02"
+      ]
+    },
+    {
+      "do": "wait",
+      "s": 3
     },
     {
       "do": "mark",
@@ -838,6 +853,7 @@
     },
     "step_days": 7,
     "window_days": 30,
-    "keep_previous": true
+    "keep_previous": true,
+    "preload": 3
   }
 }
