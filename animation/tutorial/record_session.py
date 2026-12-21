@@ -481,6 +481,19 @@ class Session:
     async def do_mark(self, st):
         self.mark(st["name"])
 
+    async def do_mosaic_pause(self, st):
+        """Hold the mosaic to the frame shown: hidden frames and the frame
+        kept under it are removed, and no frame loads ahead until
+        mosaic_resume. A test of whether the extra raster layers are what
+        leaves 3D terrain undrawn during a pull-back."""
+        self.mosaic_paused = True
+        while self.mosaic_paused != "done":
+            await asyncio.sleep(0.2)
+
+    async def do_mosaic_resume(self, st):
+        self.mosaic_paused = False
+        self.mark("mosaic:resume")
+
     async def do_mosaic_preload(self, st):
         """Load the mosaic frames for the clock dates given ("MM-DD"), unseen,
         before a clock jump reaches them."""
@@ -564,7 +577,14 @@ class Session:
 
         self.mosaic_stopped = False
         self.mosaic_preload = []
+        self.mosaic_paused = False
         while not self.mosaic_stopped:
+            if self.mosaic_paused is True and last is not None:
+                for k in [k for k in frames if k != last]:
+                    await self.page.evaluate("""id => { const m = window.__demoMap;
+                        if (m.getLayer(id)) m.removeLayer(id); if (m.getSource(id)) m.removeSource(id); }""", frames.pop(k))
+                self.mosaic_paused = "done"
+                self.mark("mosaic:pause", frame=window_of(last)[1])
             while self.mosaic_preload and last is not None:
                 d = time.strptime(f"{self.mosaic_preload.pop(0)} {year}", "%m-%d %Y")
                 k = d.tm_mon if not step else (d.tm_yday - 1) // step
@@ -585,12 +605,12 @@ class Session:
                 # Keep the frame just shown under the new one when asked;
                 # drop older ones, and preloads the clock skipped, a few
                 # seconds later.
-                keep = {key} | ({last} if lag == 2 and last is not None else set())
+                keep = {key} | ({last} if lag == 2 and last is not None and not self.mosaic_paused else set())
                 old = [k for k in frames if k < key and k not in keep]
                 for k in old:
                     await self.page.evaluate("""id => { const m = window.__demoMap; setTimeout(() => {
                         if (m.getLayer(id)) m.removeLayer(id); if (m.getSource(id)) m.removeSource(id); }, 6000); }""", frames.pop(k))
-                for k in range(key + 1, key + 1 + ahead):
+                for k in range(key + 1, key + 1 + (0 if self.mosaic_paused else ahead)):
                     await add(k, 0, fid)
                 dt, label = window_of(key)
                 self.mark("mosaic", clock=shown, frame=label, window=dt, preloaded=sorted(k for k in frames if k > key))

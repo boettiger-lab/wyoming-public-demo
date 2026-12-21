@@ -267,6 +267,9 @@
       "name": "overview"
     },
     {
+      "do": "mosaic_pause"
+    },
+    {
       "do": "fly",
       "name": "overview",
       "s": 10,
@@ -293,6 +296,9 @@
         }
       ],
       "anim": 1.25
+    },
+    {
+      "do": "mosaic_resume"
     },
     {
       "do": "mosaic_preload",
